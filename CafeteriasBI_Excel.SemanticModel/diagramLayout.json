@@ -1,0 +1,204 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1833.7974516887245,
+            "y": 565.92799150943051
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "a1a25f85-ebc7-b5fc-0192-3b0ce1ed1930",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1433.5046490312302,
+            "y": 786.90863670659655
+          },
+          "nodeIndex": "Accion",
+          "nodeLineageTag": "e2a0a3cc-04c0-bd11-c849-cfb51aebcaa3",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 406.12476192656345,
+            "y": 306.87065615795473
+          },
+          "nodeIndex": "Calendario",
+          "nodeLineageTag": "b3172e84-61cf-b8ff-2f3c-c40e1df9e0fe",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2234.0902543462189,
+            "y": 567.92799150943051
+          },
+          "nodeIndex": "Campana",
+          "nodeLineageTag": "c1a64ecc-0a83-0fbf-6bd1-aab67b4f562d",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 628.04332568975565,
+            "y": 0
+          },
+          "nodeIndex": "MetaMensual",
+          "nodeLineageTag": "114c8c35-b816-05af-58e3-668c98402568",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2634.3830570037135,
+            "y": 651.92799150943051
+          },
+          "nodeIndex": "P_Caida",
+          "nodeLineageTag": "3987b5e9-ae82-19d3-755e-ec80f3de070b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3034.6758596612081,
+            "y": 651.92799150943051
+          },
+          "nodeIndex": "P_Crecimiento",
+          "nodeLineageTag": "d3ead65d-3bfb-ddaa-37cf-269c33fc8562",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3434.9686623187026,
+            "y": 651.92799150943051
+          },
+          "nodeIndex": "P_Ticket",
+          "nodeLineageTag": "df105171-9560-2a34-6402-6ea213c0116c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1167.6235736918397,
+            "y": 366.7838747800331
+          },
+          "nodeIndex": "Producto",
+          "nodeLineageTag": "1dcfc7be-795a-ea99-04a1-ec374919f3b1",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 510.56121429986911,
+            "y": 1231.8559830188613
+          },
+          "nodeIndex": "Pronostico",
+          "nodeLineageTag": "03289f2e-a112-a90e-3ff8-45aec2179d64",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 812.2495238531269,
+            "y": 470.75093481405679
+          },
+          "nodeIndex": "Seguimiento",
+          "nodeLineageTag": "1389ed3d-7fdf-31ed-48aa-2e186524a600",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 406.12476192656345,
+            "y": 883.7312210922978
+          },
+          "nodeIndex": "Sucursal",
+          "nodeLineageTag": "31c9238a-2c9b-50e0-0e3d-2bb594103d38",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 719.50677001827614,
+            "y": 942.87569674062024
+          },
+          "nodeIndex": "VentaMensual",
+          "nodeLineageTag": "3260f2b7-5401-39c5-2ba8-42cabbb77e49",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 607.13698795516643
+          },
+          "nodeIndex": "VentaProducto",
+          "nodeLineageTag": "7dde2869-4c0f-8e9e-ad23-693c1ffc01ab",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

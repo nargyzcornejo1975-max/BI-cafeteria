@@ -1,0 +1,134 @@
+table Seguimiento
+	lineageTag: 1389ed3d-7fdf-31ed-48aa-2e186524a600
+
+	column SemanaID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4447370e-00d8-6e85-1bd0-042ac01b97a3
+		summarizeBy: none
+		sourceColumn: SemanaID
+
+		annotation SummarizationSetBy = User
+
+	column Semana
+		dataType: string
+		lineageTag: 1c7a3773-f9a3-c010-3d94-98692b491c69
+		summarizeBy: none
+		sourceColumn: Semana
+		sortByColumn: SemanaID
+
+		annotation SummarizationSetBy = User
+
+	column SucursalID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f71bbe94-a8b2-8245-aa5a-12d1ee944a06
+		summarizeBy: none
+		sourceColumn: SucursalID
+
+		annotation SummarizationSetBy = User
+
+	column FechaInicio
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: d9eeda7a-0903-42e5-a36b-ceccd3947506
+		summarizeBy: none
+		sourceColumn: FechaInicio
+
+		variation Variation
+			isDefault
+			relationship: dc3d5f2c-ffe0-434b-87fb-95113970bdd8
+			defaultHierarchy: LocalDateTable_30c7d737-5589-40bd-bcea-a77d49187ae1.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FechaFin
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 89999263-8114-5a1e-b00f-190308651d9f
+		summarizeBy: none
+		sourceColumn: FechaFin
+
+		variation Variation
+			isDefault
+			relationship: 23a2cc79-0998-4283-952b-caa34668cfc7
+			defaultHierarchy: LocalDateTable_8402e593-e1ee-45ff-b179-76e1f3788e1a.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MesID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5c715551-74d8-4729-89ad-706ba9cde12b
+		summarizeBy: none
+		sourceColumn: MesID
+
+		annotation SummarizationSetBy = User
+
+	column VentaRealMXN
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 5c09cd2a-0a05-fcb7-ff7f-65314e7d9403
+		summarizeBy: none
+		sourceColumn: VentaRealMXN
+
+		annotation SummarizationSetBy = User
+
+	column Tickets
+		dataType: int64
+		formatString: #,0
+		lineageTag: 351510da-50c8-1b6a-37b7-5de1c186bf2f
+		summarizeBy: none
+		sourceColumn: Tickets
+
+		annotation SummarizationSetBy = User
+
+	column IndicadorCostoPct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e267c835-d333-9caa-338c-ab8f3b25f420
+		summarizeBy: none
+		sourceColumn: IndicadorCostoPct
+
+		annotation SummarizationSetBy = User
+
+	column MetaSemanalMXN
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 974ba957-f940-caec-f77f-a4c8d7ad954b
+		summarizeBy: none
+		sourceColumn: MetaSemanalMXN
+
+		annotation SummarizationSetBy = User
+
+	partition Seguimiento = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(RutaExcel), null, true),
+				    Datos = Origen{[Item = "fact_SeguimientoSemanal", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"SemanaID", "SucursalID", "FechaInicio", "FechaFin", "VentaRealMXN", "Tickets", "IndicadorCostoPct"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"SemanaID", Int64.Type}, {"SucursalID", Int64.Type}, {"FechaInicio", type date}, {"FechaFin", type date}, {"VentaRealMXN", type number}, {"Tickets", Int64.Type}, {"IndicadorCostoPct", type number}}),
+				    Semana = Table.AddColumn(Tipos, "Semana", each "S" & Text.From(Number.Mod([SemanaID], 100)), type text),
+				    Mes = Table.AddColumn(Semana, "MesID", each Date.Year([FechaInicio]) * 100 + Date.Month([FechaInicio]), Int64.Type),
+				    Metas = Table.Buffer(Table.SelectColumns(MetaMensual, {"MesID", "SucursalID", "MetaVentaMXN", "DiasMes"})),
+				    MetaDia = (fecha as date, suc as number) as number =>
+				        let f = Table.SelectRows(Metas, each [MesID] = Date.Year(fecha) * 100 + Date.Month(fecha) and [SucursalID] = suc)
+				        in if Table.RowCount(f) = 0 then 0 else f{0}[MetaVentaMXN] / f{0}[DiasMes],
+				    MetaSemana = Table.AddColumn(Mes, "MetaSemanalMXN", each List.Sum(List.Transform(
+				        List.Dates([FechaInicio], Duration.Days([FechaFin] - [FechaInicio]) + 1, #duration(1, 0, 0, 0)),
+				        (d) => MetaDia(d, [SucursalID]))), type number)
+				in
+				    MetaSemana
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

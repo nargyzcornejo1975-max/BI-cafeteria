@@ -1,0 +1,28 @@
+table P_Caida
+	lineageTag: 3987b5e9-ae82-19d3-755e-ec80f3de070b
+
+	measure 'Valor Caída Afluencia' = SELECTEDVALUE(P_Caida[Caida], 0.1)
+		formatString: 0.0%
+		lineageTag: 87b94e43-592b-2e8b-5ed7-6648195c57bb
+
+	column Caida
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e281eb91-28bd-ea38-af53-2bb06acfb5b5
+		summarizeBy: none
+		sourceColumn: Caida
+
+		annotation SummarizationSetBy = User
+
+	partition P_Caida = m
+		mode: import
+		source =
+				let
+				    Valores = List.Numbers(0, 31, 0.01),
+				    Tabla = Table.FromList(Valores, Splitter.SplitByNothing(), {"Caida"}),
+				    Tipos = Table.TransformColumnTypes(Tabla, {{"Caida", type number}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

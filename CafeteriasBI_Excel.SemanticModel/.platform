@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CafeteriasBI_Excel"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "df4ab8de-d97c-9ace-4ef9-c46e3dc35caf"
+  }
+}

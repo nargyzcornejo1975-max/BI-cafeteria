@@ -1,0 +1,52 @@
+table Sucursal
+	lineageTag: 31c9238a-2c9b-50e0-0e3d-2bb594103d38
+
+	column SucursalID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 48631041-27e1-5c65-ecd8-9745afbec9c1
+		summarizeBy: none
+		sourceColumn: SucursalID
+
+		annotation SummarizationSetBy = User
+
+	column SucursalCodigo
+		dataType: string
+		lineageTag: 72866607-fbbc-7472-8f58-ac542b5223ea
+		summarizeBy: none
+		sourceColumn: SucursalCodigo
+
+		annotation SummarizationSetBy = User
+
+	column Sucursal
+		dataType: string
+		lineageTag: 5c4974f5-b250-4ee7-63c0-24e4d104610c
+		summarizeBy: none
+		sourceColumn: Sucursal
+
+		annotation SummarizationSetBy = User
+
+	column GastoFijoMensualMXN
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: f9e15a23-e2ce-e9bb-d00f-c770627d4e2d
+		summarizeBy: none
+		sourceColumn: GastoFijoMensualMXN
+
+		annotation SummarizationSetBy = User
+
+	partition Sucursal = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(RutaExcel), null, true),
+				    Datos = Origen{[Item = "dim_Sucursal", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"SucursalID", "SucursalCodigo", "SucursalNombre", "GastoFijoMensualMXN"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"SucursalID", Int64.Type}, {"SucursalCodigo", type text}, {"SucursalNombre", type text}, {"GastoFijoMensualMXN", type number}}),
+				    Nombres = Table.RenameColumns(Tipos, {{"SucursalNombre", "Sucursal"}})
+				in
+				    Nombres
+
+	annotation PBI_ResultType = Table
+

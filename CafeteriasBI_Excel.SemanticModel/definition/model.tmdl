@@ -1,0 +1,36 @@
+model Model
+	culture: es-MX
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-MX
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["RutaExcel", "Sucursal", "Calendario", "Producto", "VentaMensual", "VentaProducto", "MetaMensual", "Pronostico", "Seguimiento", "Accion", "Campana", "P_Crecimiento", "P_Ticket", "P_Caida", "_Medidas"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Sucursal
+ref table Calendario
+ref table Producto
+ref table VentaMensual
+ref table VentaProducto
+ref table MetaMensual
+ref table Pronostico
+ref table Seguimiento
+ref table Accion
+ref table Campana
+ref table P_Crecimiento
+ref table P_Ticket
+ref table P_Caida
+ref table _Medidas
+ref table DateTableTemplate_cd67e9e8-c278-4165-a2ad-6d0e6acd17f9
+ref table LocalDateTable_3dbd2601-8d8e-4d11-8275-dd5f8ec318cd
+ref table LocalDateTable_30c7d737-5589-40bd-bcea-a77d49187ae1
+ref table LocalDateTable_8402e593-e1ee-45ff-b179-76e1f3788e1a
+
+ref cultureInfo es-MX
+

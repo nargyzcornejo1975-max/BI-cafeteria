@@ -1,0 +1,90 @@
+table VentaProducto
+	lineageTag: 7dde2869-4c0f-8e9e-ad23-693c1ffc01ab
+
+	column MesID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 63807ae2-f431-cc50-f420-7a0feced7668
+		summarizeBy: none
+		sourceColumn: MesID
+
+		annotation SummarizationSetBy = User
+
+	column SucursalID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7abed0f6-f2b0-716a-6290-6f4e9a8c83b5
+		summarizeBy: none
+		sourceColumn: SucursalID
+
+		annotation SummarizationSetBy = User
+
+	column ProductoID
+		dataType: string
+		isHidden
+		lineageTag: e93e71fa-3639-e0f7-c8bc-7c20da36c6b3
+		summarizeBy: none
+		sourceColumn: ProductoID
+
+		annotation SummarizationSetBy = User
+
+	column Unidades
+		dataType: int64
+		formatString: #,0
+		lineageTag: 77ef2878-888f-d5f4-e6c1-4bc5fd389ba4
+		summarizeBy: none
+		sourceColumn: Unidades
+
+		annotation SummarizationSetBy = User
+
+	column VentaMXN
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 92dab4b4-58a7-cb4d-7180-7ed26650b032
+		summarizeBy: none
+		sourceColumn: VentaMXN
+
+		annotation SummarizationSetBy = User
+
+	column CostoInsumosMXN
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 4ca3e6c1-ff8d-0793-7010-32a98fdaa42a
+		summarizeBy: none
+		sourceColumn: CostoInsumosMXN
+
+		annotation SummarizationSetBy = User
+
+	column MermaUnidades
+		dataType: int64
+		formatString: #,0
+		lineageTag: 645de12b-6560-b28a-9328-95d9349a9533
+		summarizeBy: none
+		sourceColumn: MermaUnidades
+
+		annotation SummarizationSetBy = User
+
+	column MermaMXN
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 1b056c35-a122-8c7f-9767-4a8e4eac027d
+		summarizeBy: none
+		sourceColumn: MermaMXN
+
+		annotation SummarizationSetBy = User
+
+	partition VentaProducto = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(RutaExcel), null, true),
+				    Datos = Origen{[Item = "fact_VentaProducto", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"MesID", "SucursalID", "ProductoID", "Unidades", "VentaMXN", "CostoInsumosMXN", "MermaUnidades", "MermaMXN"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"MesID", Int64.Type}, {"SucursalID", Int64.Type}, {"ProductoID", type text}, {"Unidades", Int64.Type}, {"VentaMXN", type number}, {"CostoInsumosMXN", type number}, {"MermaUnidades", Int64.Type}, {"MermaMXN", type number}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

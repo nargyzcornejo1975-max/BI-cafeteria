@@ -1,0 +1,87 @@
+table MetaMensual
+	lineageTag: 114c8c35-b816-05af-58e3-668c98402568
+
+	column MesID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ba84ee78-773b-dbd2-85b1-133c95f8c5c5
+		summarizeBy: none
+		sourceColumn: MesID
+
+		annotation SummarizationSetBy = User
+
+	column SucursalID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b36b8227-4381-523f-4812-56ef81b318b0
+		summarizeBy: none
+		sourceColumn: SucursalID
+
+		annotation SummarizationSetBy = User
+
+	column CrecimientoObjetivoPct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 985c0922-c1e4-e9f3-5429-c4955448c30e
+		summarizeBy: none
+		sourceColumn: CrecimientoObjetivoPct
+
+		annotation SummarizationSetBy = User
+
+	column CostoMetaPct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 155bb216-8576-69ec-726a-746809acf540
+		summarizeBy: none
+		sourceColumn: CostoMetaPct
+
+		annotation SummarizationSetBy = User
+
+	column VentaBaseMXN
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 68b4b616-3625-56c2-65e5-75d1a636371e
+		summarizeBy: none
+		sourceColumn: VentaBaseMXN
+
+		annotation SummarizationSetBy = User
+
+	column MetaVentaMXN
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: d1a75ede-1440-68de-9694-a061c6b811b4
+		summarizeBy: none
+		sourceColumn: MetaVentaMXN
+
+		annotation SummarizationSetBy = User
+
+	column DiasMes
+		dataType: int64
+		formatString: 0
+		lineageTag: 65a56c28-de76-52dd-daa2-79b00a6edc6f
+		summarizeBy: none
+		sourceColumn: DiasMes
+
+		annotation SummarizationSetBy = User
+
+	partition MetaMensual = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(RutaExcel), null, true),
+				    Datos = Origen{[Item = "fact_MetaMensual", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"MesID", "SucursalID", "CrecimientoObjetivoPct", "CostoMetaPct"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"MesID", Int64.Type}, {"SucursalID", Int64.Type}, {"CrecimientoObjetivoPct", type number}, {"CostoMetaPct", type number}}),
+				    ConBase = Table.AddColumn(Tipos, "MesBase", each [MesID] - 100, Int64.Type),
+				    Unir = Table.NestedJoin(ConBase, {"MesBase", "SucursalID"}, VentaMensual, {"MesID", "SucursalID"}, "Base", JoinKind.LeftOuter),
+				    Expandir = Table.ExpandTableColumn(Unir, "Base", {"VentaRealMXN"}, {"VentaBaseMXN"}),
+				    Meta = Table.AddColumn(Expandir, "MetaVentaMXN", each Number.Round([VentaBaseMXN] * (1 + [CrecimientoObjetivoPct]) / 1000, 0, RoundingMode.AwayFromZero) * 1000, type number),
+				    Dias = Table.AddColumn(Meta, "DiasMes", each Date.DaysInMonth(#date(Number.IntegerDivide([MesID], 100), Number.Mod([MesID], 100), 1)), Int64.Type),
+				    Final = Table.TransformColumnTypes(Table.RemoveColumns(Dias, {"MesBase"}), {{"VentaBaseMXN", type number}})
+				in
+				    Final
+
+	annotation PBI_ResultType = Table
+

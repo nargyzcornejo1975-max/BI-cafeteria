@@ -1,0 +1,65 @@
+table Pronostico
+	lineageTag: 03289f2e-a112-a90e-3ff8-45aec2179d64
+
+	column MesID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5eb7ba04-c257-3f40-ad28-86a14bf6e96b
+		summarizeBy: none
+		sourceColumn: MesID
+
+		annotation SummarizationSetBy = User
+
+	column SucursalID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 158fac74-700e-07fa-0998-31c3ccccc6db
+		summarizeBy: none
+		sourceColumn: SucursalID
+
+		annotation SummarizationSetBy = User
+
+	column Venta2026
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 10d370f0-666f-8c7a-036e-b294bff9d9c7
+		summarizeBy: none
+		sourceColumn: Venta2026
+
+		annotation SummarizationSetBy = User
+
+	column CostoPct2026
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b4a67c38-973f-b3bc-c488-60a682f95f28
+		summarizeBy: none
+		sourceColumn: CostoPct2026
+
+		annotation SummarizationSetBy = User
+
+	column Meta2027
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 2a2d0135-918b-b965-5be6-4ef7fc09668a
+		summarizeBy: none
+		sourceColumn: Meta2027
+
+		annotation SummarizationSetBy = User
+
+	partition Pronostico = m
+		mode: import
+		source =
+				let
+				    Base = Table.SelectColumns(Table.SelectRows(VentaMensual, each [MesID] >= 202601 and [MesID] <= 202612), {"MesID", "SucursalID", "VentaRealMXN", "CostoRealPct"}),
+				    A2027 = Table.TransformColumns(Base, {{"MesID", each _ + 100, Int64.Type}}),
+				    Nombres = Table.RenameColumns(A2027, {{"VentaRealMXN", "Venta2026"}, {"CostoRealPct", "CostoPct2026"}}),
+				    Unir = Table.NestedJoin(Nombres, {"MesID", "SucursalID"}, MetaMensual, {"MesID", "SucursalID"}, "M", JoinKind.LeftOuter),
+				    Expandir = Table.ExpandTableColumn(Unir, "M", {"MetaVentaMXN"}, {"Meta2027"}),
+				    Tipos = Table.TransformColumnTypes(Expandir, {{"Venta2026", type number}, {"CostoPct2026", type number}, {"Meta2027", type number}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

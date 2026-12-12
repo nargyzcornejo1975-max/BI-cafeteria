@@ -1,0 +1,76 @@
+table Producto
+	lineageTag: 1dcfc7be-795a-ea99-04a1-ec374919f3b1
+
+	column ProductoID
+		dataType: string
+		isHidden
+		lineageTag: ac0f79c5-3795-e20d-5e89-545357068382
+		summarizeBy: none
+		sourceColumn: ProductoID
+
+		annotation SummarizationSetBy = User
+
+	column Producto
+		dataType: string
+		lineageTag: 41c330b8-ef68-410b-5ac5-11fb8ebdfabc
+		summarizeBy: none
+		sourceColumn: Producto
+
+		annotation SummarizationSetBy = User
+
+	column Categoria
+		dataType: string
+		lineageTag: 6f99f0d8-fb09-f175-5a73-035e1d4f7ce5
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = User
+
+	column PrecioListaMXN
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: d355e467-34e3-967c-0f72-1d90af86f859
+		summarizeBy: none
+		sourceColumn: PrecioListaMXN
+
+		annotation SummarizationSetBy = User
+
+	column CostoRecetaMXN
+		dataType: double
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: ce1ba977-2621-72b4-4182-7e90b23a4ac1
+		summarizeBy: none
+		sourceColumn: CostoRecetaMXN
+
+		annotation SummarizationSetBy = User
+
+	column Perecedero
+		dataType: string
+		lineageTag: f09464f4-7cc4-cc35-b793-39a3919af3d2
+		summarizeBy: none
+		sourceColumn: Perecedero
+
+		annotation SummarizationSetBy = User
+
+	column Temporada
+		dataType: string
+		lineageTag: 4af6d196-e19c-65ad-2221-0d2d191896d9
+		summarizeBy: none
+		sourceColumn: Temporada
+
+		annotation SummarizationSetBy = User
+
+	partition Producto = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(RutaExcel), null, true),
+				    Datos = Origen{[Item = "dim_Producto", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"ProductoID", "ProductoNombre", "Categoria", "PrecioListaMXN", "CostoRecetaMXN", "Perecedero", "Temporada"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"ProductoID", type text}, {"ProductoNombre", type text}, {"Categoria", type text}, {"PrecioListaMXN", type number}, {"CostoRecetaMXN", type number}, {"Perecedero", type text}, {"Temporada", type text}}),
+				    Nombres = Table.RenameColumns(Tipos, {{"ProductoNombre", "Producto"}})
+				in
+				    Nombres
+
+	annotation PBI_ResultType = Table
+

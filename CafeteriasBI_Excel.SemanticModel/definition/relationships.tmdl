@@ -1,0 +1,63 @@
+relationship 152a28bb-935c-b1d2-390b-93fd99e585fa
+	fromColumn: VentaMensual.SucursalID
+	toColumn: Sucursal.SucursalID
+
+relationship bad695e3-346b-37c5-3ba4-f25f3c349373
+	fromColumn: VentaProducto.SucursalID
+	toColumn: Sucursal.SucursalID
+
+relationship b1e3df32-55b1-6091-43d6-eeb02eb5f43c
+	fromColumn: MetaMensual.SucursalID
+	toColumn: Sucursal.SucursalID
+
+relationship e87108ea-6300-f289-45be-8e72d6ab26c6
+	fromColumn: Pronostico.SucursalID
+	toColumn: Sucursal.SucursalID
+
+relationship fca7bde1-ce7f-f933-9f2d-50035ae15a11
+	fromColumn: Seguimiento.SucursalID
+	toColumn: Sucursal.SucursalID
+
+relationship 4e8edca1-baf7-b275-d529-9696fc657b1e
+	fromColumn: Accion.SucursalID
+	toColumn: Sucursal.SucursalID
+
+relationship 01ef269d-3c8f-661a-067e-440660d9c69f
+	fromColumn: VentaMensual.MesID
+	toColumn: Calendario.MesID
+
+relationship 559d6047-3a8c-8360-b4f1-e7b04c092ea6
+	fromColumn: VentaProducto.MesID
+	toColumn: Calendario.MesID
+
+relationship b1078a60-9096-4a58-ca3b-6c32fec41d09
+	fromColumn: MetaMensual.MesID
+	toColumn: Calendario.MesID
+
+relationship ad48ddf4-8f70-d1f5-57f2-f7832b2f6e40
+	fromColumn: Pronostico.MesID
+	toColumn: Calendario.MesID
+
+relationship 982d2857-4c48-83fc-674d-0c2efc66a8b9
+	fromColumn: Seguimiento.MesID
+	toColumn: Calendario.MesID
+
+relationship 5bbd8b9d-128c-b23c-f8c4-af455d40df3f
+	fromColumn: VentaProducto.ProductoID
+	toColumn: Producto.ProductoID
+
+relationship 12c9262e-c609-4a3b-a1b0-771c87ba0c76
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.FechaInicioMes
+	toColumn: LocalDateTable_3dbd2601-8d8e-4d11-8275-dd5f8ec318cd.Date
+
+relationship dc3d5f2c-ffe0-434b-87fb-95113970bdd8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Seguimiento.FechaInicio
+	toColumn: LocalDateTable_30c7d737-5589-40bd-bcea-a77d49187ae1.Date
+
+relationship 23a2cc79-0998-4283-952b-caa34668cfc7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Seguimiento.FechaFin
+	toColumn: LocalDateTable_8402e593-e1ee-45ff-b179-76e1f3788e1a.Date
+

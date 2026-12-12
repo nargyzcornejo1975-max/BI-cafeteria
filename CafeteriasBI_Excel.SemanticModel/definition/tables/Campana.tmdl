@@ -1,0 +1,94 @@
+table Campana
+	lineageTag: c1a64ecc-0a83-0fbf-6bd1-aab67b4f562d
+
+	column CampanaID
+		dataType: string
+		lineageTag: d2b6718c-e34c-2cc0-81c6-4da6147769db
+		summarizeBy: none
+		sourceColumn: CampanaID
+
+		annotation SummarizationSetBy = User
+
+	column CampanaNombre
+		dataType: string
+		lineageTag: 09c0956b-5e30-2e31-5f5b-3b5c386cecb8
+		summarizeBy: none
+		sourceColumn: CampanaNombre
+
+		annotation SummarizationSetBy = User
+
+	column SegmentoID
+		dataType: string
+		isHidden
+		lineageTag: a4cd3cfd-f20a-126f-de24-63fc049a987c
+		summarizeBy: none
+		sourceColumn: SegmentoID
+
+		annotation SummarizationSetBy = User
+
+	column Segmento
+		dataType: string
+		lineageTag: 81480563-17f5-79ab-5606-0dc5696d95b6
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = User
+
+	column Oferta
+		dataType: string
+		lineageTag: bd6535d4-0ef6-38cc-bea6-b92c686af594
+		summarizeBy: none
+		sourceColumn: Oferta
+
+		annotation SummarizationSetBy = User
+
+	column GastoMXN
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 59458971-7914-99db-1b3d-32d40f833924
+		summarizeBy: none
+		sourceColumn: GastoMXN
+
+		annotation SummarizationSetBy = User
+
+	column ClientesNuevos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 22a7a03b-7cd7-e87f-112d-8fa0fc7f4bf2
+		summarizeBy: none
+		sourceColumn: ClientesNuevos
+
+		annotation SummarizationSetBy = User
+
+	column TicketNetoMXN
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 3810ea9c-beee-435a-67e6-6e66d9fbc280
+		summarizeBy: none
+		sourceColumn: TicketNetoMXN
+
+		annotation SummarizationSetBy = User
+
+	column CostoVariableMXN
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: c5f42b3a-6bb1-cc6a-bad0-552d46d1ec30
+		summarizeBy: none
+		sourceColumn: CostoVariableMXN
+
+		annotation SummarizationSetBy = User
+
+	partition Campana = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(RutaExcel), null, true),
+				    Datos = Origen{[Item = "fact_Campana", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"CampanaID", "CampanaNombre", "SegmentoID", "SegmentoNombre", "Oferta", "GastoMXN", "ClientesNuevos", "TicketNetoMXN", "CostoVariableMXN"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"CampanaID", type text}, {"CampanaNombre", type text}, {"SegmentoID", type text}, {"SegmentoNombre", type text}, {"Oferta", type text}, {"GastoMXN", type number}, {"ClientesNuevos", Int64.Type}, {"TicketNetoMXN", type number}, {"CostoVariableMXN", type number}}),
+				    Nombres = Table.RenameColumns(Tipos, {{"SegmentoNombre", "Segmento"}})
+				in
+				    Nombres
+
+	annotation PBI_ResultType = Table
+

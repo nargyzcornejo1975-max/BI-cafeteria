@@ -1,0 +1,28 @@
+table P_Crecimiento
+	lineageTag: d3ead65d-3bfb-ddaa-37cf-269c33fc8562
+
+	measure 'Valor Crecimiento' = SELECTEDVALUE(P_Crecimiento[Crecimiento], 0.04)
+		formatString: 0.0%
+		lineageTag: 0e954215-67a2-764e-92a3-cab76b58acf7
+
+	column Crecimiento
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 064abe8d-a4d8-8056-6db3-5a0c411b948b
+		summarizeBy: none
+		sourceColumn: Crecimiento
+
+		annotation SummarizationSetBy = User
+
+	partition P_Crecimiento = m
+		mode: import
+		source =
+				let
+				    Valores = List.Numbers(0, 31, 0.005),
+				    Tabla = Table.FromList(Valores, Splitter.SplitByNothing(), {"Crecimiento"}),
+				    Tipos = Table.TransformColumnTypes(Tabla, {{"Crecimiento", type number}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

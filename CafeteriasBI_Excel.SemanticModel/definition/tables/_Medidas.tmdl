@@ -1,0 +1,397 @@
+table _Medidas
+	lineageTag: a1a25f85-ebc7-b5fc-0192-3b0ce1ed1930
+
+	measure 'Venta Real' = SUM(VentaMensual[VentaRealMXN])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 1 Ventas
+		lineageTag: 7b1ae4df-abab-9aab-1ba8-d9db9c3c402f
+
+	measure 'Meta Venta' = SUM(VentaMensual[MetaVentaMXN])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 1 Ventas
+		lineageTag: 97ceb63b-77ed-c2be-5540-299320d8522e
+
+	measure Cumplimiento = DIVIDE([Venta Real], [Meta Venta])
+		formatString: 0.0%
+		displayFolder: 1 Ventas
+		lineageTag: 9ec0376d-97d1-60a6-7b25-a7619550462f
+
+	measure 'Brecha vs Meta' = [Venta Real] - [Meta Venta]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 1 Ventas
+		lineageTag: fc61633d-7030-d033-4889-c383e7d0fa21
+
+	measure Meses = COUNTROWS(VentaMensual)
+		formatString: 0
+		displayFolder: 1 Ventas
+		lineageTag: e3d4d45c-7bd5-e8ef-5706-2c528aeda07f
+
+	measure 'Meses Cumple Venta' = COUNTROWS(FILTER(VentaMensual, VentaMensual[VentaRealMXN] >= VentaMensual[MetaVentaMXN])) + 0
+		formatString: 0
+		displayFolder: 1 Ventas
+		lineageTag: 06bfc92e-02fc-c7d4-0107-1b5dd6ae4e73
+
+	measure '% Meses en Meta' = DIVIDE([Meses Cumple Venta], [Meses])
+		formatString: 0%
+		displayFolder: 1 Ventas
+		lineageTag: 3f01d1ea-7653-7ca0-c29a-86ca66646e78
+
+	measure 'Color Cumplimiento' = IF([Cumplimiento] >= 1, "#5BD18B", "#FF6B7A")
+		displayFolder: 1 Ventas
+		lineageTag: 429fea2c-7ee4-fe8e-fa06-938b58fc0b85
+
+	measure 'Costo Real' = SUM(VentaMensual[CostoRealMXN])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 2 Costo y margen
+		lineageTag: b62c9800-f7be-c482-7254-d47e64dae387
+
+	measure 'Costo %' = DIVIDE([Costo Real], [Venta Real])
+		formatString: 0.00%
+		displayFolder: 2 Costo y margen
+		lineageTag: 0a00e3e1-4701-c3ef-ae29-65a2490d6ee0
+
+	measure 'Tope de Costo %' = DIVIDE(SUM(VentaMensual[CostoMaximoMXN]), [Venta Real])
+		formatString: 0.00%
+		displayFolder: 2 Costo y margen
+		lineageTag: c5523e4f-e515-7ad3-4dd0-4559bdce0e95
+
+	measure 'Desviación Costo (pp)' = [Costo %] - [Tope de Costo %]
+		formatString: 0.00%
+		displayFolder: 2 Costo y margen
+		lineageTag: 6b2f9d80-4f6c-99fb-c59f-d47e204f4dd9
+
+	measure 'Exceso sobre Tope' = SUMX(FILTER(VentaMensual, VentaMensual[CostoRealMXN] > VentaMensual[CostoMaximoMXN]), VentaMensual[CostoRealMXN] - VentaMensual[CostoMaximoMXN])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 2 Costo y margen
+		lineageTag: d145db94-c4c3-d0d9-0fcd-db947fe312c8
+
+	measure 'Meses Cumple Costo' = COUNTROWS(FILTER(VentaMensual, VentaMensual[CostoRealPct] <= VentaMensual[CostoMetaPct])) + 0
+		formatString: 0
+		displayFolder: 2 Costo y margen
+		lineageTag: e412450d-d312-cf3c-98ec-26561138cbda
+
+	measure 'Margen Bruto' = [Venta Real] - [Costo Real]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 2 Costo y margen
+		lineageTag: 897c9f9d-3a8d-9518-a127-59c8df4f43c7
+
+	measure 'Margen Bruto %' = DIVIDE([Margen Bruto], [Venta Real])
+		formatString: 0.0%
+		displayFolder: 2 Costo y margen
+		lineageTag: c13f2e31-9764-0e05-2819-37fde6128dc0
+
+	measure 'Gasto Fijo' = SUMX(VentaMensual, RELATED(Sucursal[GastoFijoMensualMXN]))
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 2 Costo y margen
+		lineageTag: 9503fa4a-1e56-ffd8-baf7-cc96611d3aaf
+
+	measure 'Utilidad Operativa' = [Margen Bruto] - [Gasto Fijo]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 2 Costo y margen
+		lineageTag: a0b3b345-905e-f7b1-5306-cf090638b610
+
+	measure 'Venta Productos' = SUM(VentaProducto[VentaMXN])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 3 Productos
+		lineageTag: 9eceacfc-80b7-212b-b036-b7146726347c
+
+	measure 'Unidades Vendidas' = SUM(VentaProducto[Unidades])
+		formatString: #,0
+		displayFolder: 3 Productos
+		lineageTag: 6148e25e-91a8-eb09-3e3d-79ff63636e2d
+
+	measure 'Costo Insumos' = SUM(VentaProducto[CostoInsumosMXN])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 3 Productos
+		lineageTag: fb8ecb63-cabb-1914-2f55-92a8ebd07d0d
+
+	measure Merma = SUM(VentaProducto[MermaMXN])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 3 Productos
+		lineageTag: 702addc8-b916-8df0-ef1b-79d7ddee6ea5
+
+	measure 'Unidades Mermadas' = SUM(VentaProducto[MermaUnidades])
+		formatString: #,0
+		displayFolder: 3 Productos
+		lineageTag: d15cd003-54ed-fdde-47ce-a2cdb908b460
+
+	measure 'Margen Productos' = [Venta Productos] - [Costo Insumos] - [Merma]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 3 Productos
+		lineageTag: a888aefc-448b-7a1a-1325-2d04c7827fe3
+
+	measure 'Margen Productos %' = DIVIDE([Margen Productos], [Venta Productos])
+		formatString: 0.0%
+		displayFolder: 3 Productos
+		lineageTag: bb789822-4e60-ad8d-c22d-44af382a4b98
+
+	measure 'Merma % Venta' = DIVIDE([Merma], [Venta Productos])
+		formatString: 0.00%
+		displayFolder: 3 Productos
+		lineageTag: b581993f-d0da-b8ad-7a24-c3c3b44a23c8
+
+	measure '% del Margen Total' = DIVIDE([Margen Productos], CALCULATE([Margen Productos], ALL(Producto)))
+		formatString: 0.0%
+		displayFolder: 3 Productos
+		lineageTag: 68e9b2b8-80b8-5961-ccf3-3f78bc6e5173
+
+	measure '% de la Merma Total' = DIVIDE([Merma], CALCULATE([Merma], ALL(Producto)))
+		formatString: 0.0%
+		displayFolder: 3 Productos
+		lineageTag: 31ce6fcd-7b91-1aae-4c25-5a53d99ef037
+
+	measure 'Meta de Merma Alameda' = CALCULATE(MAX(Accion[MetaKPI]), Accion[AccionID] = "A02")
+		formatString: 0.0%
+		displayFolder: 3 Productos
+		lineageTag: 352e354a-1ac5-03f8-7cc5-74e48c6e4e9e
+
+	measure 'Diagnóstico Producto' =
+			SWITCH(TRUE(), ISBLANK([Venta Productos]), BLANK(), [Merma % Venta] >= 0.06, "Gasto: merma alta",
+			    [Margen Productos %] >= 0.72, "Motor de ganancia", [Margen Productos %] < 0.56, "Margen bajo", "Equilibrado")
+		displayFolder: 3 Productos
+		lineageTag: c800b7fc-b94c-7e99-c4b2-48958ea80ef3
+
+	measure 'Venta Merch' = CALCULATE([Venta Productos], Producto[Categoria] = "Merch")
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 4 Merch y Halloween
+		lineageTag: 4b8948c4-8a64-60c4-25dc-ed318b97eba0
+
+	measure 'Margen Merch' = CALCULATE([Margen Productos], Producto[Categoria] = "Merch")
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 4 Merch y Halloween
+		lineageTag: d14f7203-2aad-c08f-130b-94cb475b64a7
+
+	measure 'Margen Merch %' = DIVIDE([Margen Merch], [Venta Merch])
+		formatString: 0.0%
+		displayFolder: 4 Merch y Halloween
+		lineageTag: 9d523601-0932-8fe3-a157-8558ac2db67f
+
+	measure 'Margen Vaso Halloween' = CALCULATE([Margen Productos], Producto[Producto] = "Vaso coleccionable Halloween")
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 4 Merch y Halloween
+		lineageTag: 95843955-5ea4-09e6-251e-2982112fb6f0
+
+	measure 'Venta Temporada' = CALCULATE([Venta Productos], Producto[Categoria] = "Temporada Halloween", REMOVEFILTERS(Calendario))
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 4 Merch y Halloween
+		lineageTag: 15b7a115-0f2e-acb3-0764-a6c988eb44a3
+
+	measure 'Margen Temporada' = CALCULATE([Margen Productos], Producto[Categoria] = "Temporada Halloween", REMOVEFILTERS(Calendario))
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 4 Merch y Halloween
+		lineageTag: f2a14642-0a2d-a263-6194-8f4438c08d45
+
+	measure 'Cumplimiento Octubre' = CALCULATE([Cumplimiento], REMOVEFILTERS(Calendario), VentaMensual[MesID] = 202610)
+		formatString: 0.0%
+		displayFolder: 5 Campaña
+		lineageTag: bdec8df8-fbb4-3831-09c3-e087f46fea69
+
+	measure 'Cumplimiento Resto del Año' = CALCULATE([Cumplimiento], REMOVEFILTERS(Calendario), VentaMensual[MesID] <> 202610, VentaMensual[MesID] <= 202612)
+		formatString: 0.0%
+		displayFolder: 5 Campaña
+		lineageTag: c140483b-3e6a-e7ad-84ed-0209f548fec1
+
+	measure 'Aumento Estimado' = [Cumplimiento Octubre] - [Cumplimiento Resto del Año]
+		formatString: 0.0%
+		displayFolder: 5 Campaña
+		lineageTag: 1d0935d1-faa0-ca02-facb-c49b5237d9ac
+
+	measure 'Venta Incremental' = SUMX(VALUES(Sucursal[SucursalID]), MAX(0, [Aumento Estimado]) * CALCULATE([Meta Venta], REMOVEFILTERS(Calendario), VentaMensual[MesID] = 202610))
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5 Campaña
+		lineageTag: ecfccb8e-5efd-2e8e-7e02-a14ab1269e77
+
+	measure 'Margen % Octubre' = CALCULATE([Margen Productos %], REMOVEFILTERS(Calendario), VentaProducto[MesID] = 202610)
+		formatString: 0.0%
+		displayFolder: 5 Campaña
+		lineageTag: 16fad1b3-052b-d43c-0da9-38abd8535274
+
+	measure 'Margen Incremental' = SUMX(VALUES(Sucursal[SucursalID]), MAX(0, [Aumento Estimado]) * CALCULATE([Meta Venta], REMOVEFILTERS(Calendario), VentaMensual[MesID] = 202610) * [Margen % Octubre])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5 Campaña
+		lineageTag: 2e1d0fb8-7685-6a42-fa15-dbdec50d26e6
+
+	measure 'Gasto Campaña' = CALCULATE(SUM(Campana[GastoMXN]), ALL(Campana))
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5 Campaña
+		lineageTag: 71615f32-309a-e2c3-d55a-73b5c473d388
+
+	measure 'Gasto Campaña Asignado' = [Gasto Campaña] * DIVIDE([Venta Temporada], CALCULATE([Venta Temporada], ALL(Sucursal)))
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5 Campaña
+		lineageTag: dde8c3b8-3069-752a-0464-7c06b883ca6b
+
+	measure 'Contribución Neta Campaña' = [Margen Incremental] - [Gasto Campaña Asignado]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5 Campaña
+		lineageTag: 4ef4c9a0-609a-28e7-f01f-47e8e37ebd5d
+
+	measure 'ROI Campaña' = DIVIDE([Contribución Neta Campaña], [Gasto Campaña Asignado])
+		formatString: 0.0"x"
+		displayFolder: 5 Campaña
+		lineageTag: 89a9d093-64a8-4f68-735d-6baa15eb81fb
+
+	measure 'Clientes Nuevos' = SUM(Campana[ClientesNuevos])
+		formatString: #,0
+		displayFolder: 5 Campaña
+		lineageTag: d97aed27-f134-f9f3-80a0-583b43bbfb7c
+
+	measure CAC = DIVIDE(SUM(Campana[GastoMXN]), [Clientes Nuevos])
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: 5 Campaña
+		lineageTag: 77a9cd6d-b2fb-af5e-bc5d-ce7035de3fd0
+
+	measure 'Contribución por Cliente' = DIVIDE(SUMX(Campana, (Campana[TicketNetoMXN] - Campana[CostoVariableMXN]) * Campana[ClientesNuevos]) - SUM(Campana[GastoMXN]), [Clientes Nuevos])
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: 5 Campaña
+		lineageTag: 26604634-3163-ae1d-66d4-eb41fec123c8
+
+	measure 'Venta 2026 (base)' = SUM(Pronostico[Venta2026])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 6 Pronóstico 2027
+		lineageTag: 25804cdd-006b-dc0a-00cf-70cbac1f898a
+
+	measure 'Pronóstico 2027' =
+			VAR g = [Valor Crecimiento]
+			RETURN SUMX(Pronostico, Pronostico[Venta2026] * (1 + g))
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 6 Pronóstico 2027
+		lineageTag: 8b6f453e-f31c-611a-1021-56691a907f06
+
+	measure 'Meta 2027' = SUM(Pronostico[Meta2027])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 6 Pronóstico 2027
+		lineageTag: 07f5e681-0baf-17e5-35ac-9516a0d94096
+
+	measure 'Pronóstico Meses con Meta' =
+			VAR g = [Valor Crecimiento]
+			RETURN SUMX(FILTER(Pronostico, NOT ISBLANK(Pronostico[Meta2027])), Pronostico[Venta2026] * (1 + g))
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 6 Pronóstico 2027
+		lineageTag: aecd4a39-a709-79a7-089d-490e0f856498
+
+	measure 'Brecha a Cerrar' =
+			VAR g = [Valor Crecimiento]
+			RETURN SUMX(FILTER(Pronostico, NOT ISBLANK(Pronostico[Meta2027])), MAX(0, Pronostico[Meta2027] - Pronostico[Venta2026] * (1 + g)))
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 6 Pronóstico 2027
+		lineageTag: e1af9766-4948-32f1-8d15-12527c32e628
+
+	measure 'Probabilidad de Cumplir Meta' =
+			VAR g = [Valor Crecimiento]
+			RETURN
+			    AVERAGEX(
+			        FILTER(Pronostico, NOT ISBLANK(Pronostico[Meta2027])),
+			        VAR sid = Pronostico[SucursalID]
+			        VAR b = Pronostico[Venta2026] * (1 + g)
+			        VAR s = CALCULATE(
+			                STDEVX.S(VentaMensual, DIVIDE(VentaMensual[VentaRealMXN], VentaMensual[MetaVentaMXN])),
+			                REMOVEFILTERS(Calendario), REMOVEFILTERS(Sucursal), VentaMensual[SucursalID] = sid)
+			        RETURN 1 - NORM.DIST(Pronostico[Meta2027], b, b * s, TRUE)
+			    )
+		formatString: 0%
+		displayFolder: 6 Pronóstico 2027
+		lineageTag: 26ea529b-37c2-3b42-0611-ad1a10aeef54
+
+	measure 'Utilidad Operativa 2027' =
+			VAR g = [Valor Crecimiento]
+			RETURN SUMX(Pronostico, Pronostico[Venta2026] * (1 + g) * (1 - Pronostico[CostoPct2026]) - RELATED(Sucursal[GastoFijoMensualMXN]))
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 6 Pronóstico 2027
+		lineageTag: 3e550524-1251-c272-3251-6a1cdff88f8a
+
+	measure 'Venta Diaria Necesaria' = SUMX(MetaMensual, DIVIDE(MetaMensual[MetaVentaMXN], MetaMensual[DiasMes]))
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 6 Pronóstico 2027
+		lineageTag: 705ca651-92db-8938-aedb-ad29a8be4ac6
+
+	measure 'Visitas Diarias Necesarias' = DIVIDE([Venta Diaria Necesaria], [Valor Ticket])
+		formatString: #,0
+		displayFolder: 6 Pronóstico 2027
+		lineageTag: 0c09eb52-4786-490c-5c8a-9c05d2cec817
+
+	measure 'Ticket Necesario si Cae Afluencia' = IF(NOT ISEMPTY(MetaMensual), DIVIDE([Valor Ticket], 1 - [Valor Caída Afluencia]))
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: 6 Pronóstico 2027
+		lineageTag: de3896be-8616-8e7c-7284-90b119aedc8c
+
+	measure 'Meta Semanal' = SUM(Seguimiento[MetaSemanalMXN])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 7 Seguimiento
+		lineageTag: b6a92403-2367-a463-2710-c295591663d4
+
+	measure 'Venta Semanal' = SUM(Seguimiento[VentaRealMXN])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 7 Seguimiento
+		lineageTag: 8265d51e-cf9f-e736-6198-88c9f529a03e
+
+	measure 'Cumplimiento Acumulado Semanal' = DIVIDE([Venta Semanal], CALCULATE([Meta Semanal], NOT ISBLANK(Seguimiento[VentaRealMXN])))
+		formatString: 0.0%
+		displayFolder: 7 Seguimiento
+		lineageTag: 54d6bd1c-efe6-4d00-370f-5f0de9770ee2
+
+	measure 'Semanas Capturadas' = COUNTROWS(FILTER(Seguimiento, NOT ISBLANK(Seguimiento[VentaRealMXN]))) + 0
+		formatString: 0
+		displayFolder: 7 Seguimiento
+		lineageTag: 97a6dbbe-b4d5-5670-4397-2636260cb209
+
+	measure 'Ticket Promedio Semanal' = DIVIDE([Venta Semanal], SUM(Seguimiento[Tickets]))
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: 7 Seguimiento
+		lineageTag: 673317fc-c987-9018-17a8-2da3170f29a8
+
+	measure 'Meta Indicador de Costo' = CALCULATE(MAX(Accion[MetaKPI]), Accion[TipoAccion] = "Costo")
+		formatString: 0.0%
+		displayFolder: 7 Seguimiento
+		lineageTag: c21c3399-a3b9-25ab-275c-b48fa410fa3b
+
+	measure 'Diagnóstico Semana' =
+			VAR v = [Venta Semanal]
+			VAR ind = MAX(Seguimiento[IndicadorCostoPct])
+			VAR metaInd = [Meta Indicador de Costo]
+			RETURN
+			    SWITCH(TRUE(),
+			        ISBLANK([Meta Semanal]), BLANK(),
+			        ISBLANK(v), "Pendiente de captura",
+			        NOT ISBLANK(ind) && NOT ISBLANK(metaInd) && ind > metaInd, "Fuga de costo",
+			        v >= [Meta Semanal], "En meta",
+			        ISBLANK(SUM(Seguimiento[Tickets])), "Capturar tickets",
+			        [Ticket Promedio Semanal] < [Valor Ticket], "Cayó el ticket: upsell y venta cruzada",
+			        "Faltan visitas: combos y pauta")
+		displayFolder: 7 Seguimiento
+		lineageTag: 13211ee6-fc29-80ef-d3eb-85e6c0bb0d2e
+
+	measure 'Venta Semanal (tarjeta)' = COALESCE([Venta Semanal], 0)
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 7 Seguimiento
+		lineageTag: fbe1b5d3-6a46-5f3e-ac4c-e02e32c60566
+
+	measure 'Cumplimiento Acumulado (tarjeta)' = COALESCE([Cumplimiento Acumulado Semanal], 0)
+		formatString: 0.0%
+		displayFolder: 7 Seguimiento
+		lineageTag: 6dafc46f-4f80-ea9a-92e0-ee1b9a208e9f
+
+	measure 'Meta T1 2027 (tarjeta)' = CALCULATE([Meta 2027], REMOVEFILTERS(Calendario))
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 6 Pronóstico 2027
+		lineageTag: 987f8dbd-07d8-7773-41f8-d24d58098bdb
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: 6f104e0e-4bfd-22d6-e23a-6eb1d583f67f
+		summarizeBy: none
+		sourceColumn: Medidas
+
+		annotation SummarizationSetBy = User
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = #table(type table [Medidas = text], {{""}})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

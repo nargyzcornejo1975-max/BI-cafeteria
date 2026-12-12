@@ -1,0 +1,83 @@
+table Accion
+	lineageTag: e2a0a3cc-04c0-bd11-c849-cfb51aebcaa3
+
+	column AccionID
+		dataType: string
+		lineageTag: e9b1f848-e83f-bf7a-6a58-3160534058f5
+		summarizeBy: none
+		sourceColumn: AccionID
+
+		annotation SummarizationSetBy = User
+
+	column SucursalID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d1d1bc9-864a-0423-6f43-937b97a9322c
+		summarizeBy: none
+		sourceColumn: SucursalID
+
+		annotation SummarizationSetBy = User
+
+	column TipoAccion
+		dataType: string
+		lineageTag: ede5f717-aa10-1c36-c4b0-5af34f91bd43
+		summarizeBy: none
+		sourceColumn: TipoAccion
+
+		annotation SummarizationSetBy = User
+
+	column Descripcion
+		dataType: string
+		lineageTag: 081e7078-7781-0760-10be-6a000b95cc9c
+		summarizeBy: none
+		sourceColumn: Descripcion
+
+		annotation SummarizationSetBy = User
+
+	column KPI
+		dataType: string
+		lineageTag: 5600c368-f846-2ca6-2303-cabc6ecec90d
+		summarizeBy: none
+		sourceColumn: KPI
+
+		annotation SummarizationSetBy = User
+
+	column Operador
+		dataType: string
+		lineageTag: a600f2a4-c6f7-037d-f257-f521b67e15f4
+		summarizeBy: none
+		sourceColumn: Operador
+
+		annotation SummarizationSetBy = User
+
+	column MetaKPI
+		dataType: double
+		formatString: 0.0%
+		lineageTag: cfb03f34-43db-29c4-a53d-faa52f901dea
+		summarizeBy: none
+		sourceColumn: MetaKPI
+
+		annotation SummarizationSetBy = User
+
+	column Frecuencia
+		dataType: string
+		lineageTag: 56beae03-a20d-cf99-d8a6-dacbdcdcddae
+		summarizeBy: none
+		sourceColumn: Frecuencia
+
+		annotation SummarizationSetBy = User
+
+	partition Accion = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(RutaExcel), null, true),
+				    Datos = Origen{[Item = "cat_Accion", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"AccionID", "SucursalID", "TipoAccion", "Descripcion", "KPI", "Operador", "MetaKPI", "Frecuencia"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"AccionID", type text}, {"SucursalID", Int64.Type}, {"TipoAccion", type text}, {"Descripcion", type text}, {"KPI", type text}, {"Operador", type text}, {"MetaKPI", type number}, {"Frecuencia", type text}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

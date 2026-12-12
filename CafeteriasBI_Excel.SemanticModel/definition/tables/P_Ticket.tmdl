@@ -1,0 +1,28 @@
+table P_Ticket
+	lineageTag: df105171-9560-2a34-6402-6ea213c0116c
+
+	measure 'Valor Ticket' = SELECTEDVALUE(P_Ticket[Ticket], 205)
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: ada59aff-9de3-db6a-4098-a4b9dda20039
+
+	column Ticket
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 31b01922-0223-99bb-1c72-5e0b39c2d286
+		summarizeBy: none
+		sourceColumn: Ticket
+
+		annotation SummarizationSetBy = User
+
+	partition P_Ticket = m
+		mode: import
+		source =
+				let
+				    Valores = List.Numbers(150, 31, 5),
+				    Tabla = Table.FromList(Valores, Splitter.SplitByNothing(), {"Ticket"}),
+				    Tipos = Table.TransformColumnTypes(Tabla, {{"Ticket", type number}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

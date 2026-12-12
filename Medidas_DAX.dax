@@ -1,0 +1,308 @@
+// Medidas DAX del tablero CafeteriasBI_Excel (tabla _Medidas). Respaldo para armar el modelo a mano.
+// Parámetros: Valor Crecimiento = SELECTEDVALUE(P_Crecimiento[Crecimiento], 0.04)
+//             Valor Ticket = SELECTEDVALUE(P_Ticket[Ticket], 205)
+//             Valor Caída Afluencia = SELECTEDVALUE(P_Caida[Caida], 0.10)
+
+
+// ===== 1 Ventas =====
+Venta Real =
+SUM(VentaMensual[VentaRealMXN])
+// formato: \$#,0;-\$#,0;\$#,0
+
+Meta Venta =
+SUM(VentaMensual[MetaVentaMXN])
+// formato: \$#,0;-\$#,0;\$#,0
+
+Cumplimiento =
+DIVIDE([Venta Real], [Meta Venta])
+// formato: 0.0%
+
+Brecha vs Meta =
+[Venta Real] - [Meta Venta]
+// formato: \$#,0;-\$#,0;\$#,0
+
+Meses =
+COUNTROWS(VentaMensual)
+// formato: 0
+
+Meses Cumple Venta =
+COUNTROWS(FILTER(VentaMensual, VentaMensual[VentaRealMXN] >= VentaMensual[MetaVentaMXN])) + 0
+// formato: 0
+
+% Meses en Meta =
+DIVIDE([Meses Cumple Venta], [Meses])
+// formato: 0%
+
+Color Cumplimiento =
+IF([Cumplimiento] >= 1, "#00B894", "#E5484D")
+// formato: texto
+
+
+// ===== 2 Costo y margen =====
+Costo Real =
+SUM(VentaMensual[CostoRealMXN])
+// formato: \$#,0;-\$#,0;\$#,0
+
+Costo % =
+DIVIDE([Costo Real], [Venta Real])
+// formato: 0.00%
+
+Tope de Costo % =
+DIVIDE(SUM(VentaMensual[CostoMaximoMXN]), [Venta Real])
+// formato: 0.00%
+
+Desviación Costo (pp) =
+[Costo %] - [Tope de Costo %]
+// formato: 0.00%
+
+Exceso sobre Tope =
+SUMX(FILTER(VentaMensual, VentaMensual[CostoRealMXN] > VentaMensual[CostoMaximoMXN]), VentaMensual[CostoRealMXN] - VentaMensual[CostoMaximoMXN])
+// formato: \$#,0;-\$#,0;\$#,0
+
+Meses Cumple Costo =
+COUNTROWS(FILTER(VentaMensual, VentaMensual[CostoRealPct] <= VentaMensual[CostoMetaPct])) + 0
+// formato: 0
+
+Margen Bruto =
+[Venta Real] - [Costo Real]
+// formato: \$#,0;-\$#,0;\$#,0
+
+Margen Bruto % =
+DIVIDE([Margen Bruto], [Venta Real])
+// formato: 0.0%
+
+Gasto Fijo =
+SUMX(VentaMensual, RELATED(Sucursal[GastoFijoMensualMXN]))
+// formato: \$#,0;-\$#,0;\$#,0
+
+Utilidad Operativa =
+[Margen Bruto] - [Gasto Fijo]
+// formato: \$#,0;-\$#,0;\$#,0
+
+
+// ===== 3 Productos =====
+Venta Productos =
+SUM(VentaProducto[VentaMXN])
+// formato: \$#,0;-\$#,0;\$#,0
+
+Unidades Vendidas =
+SUM(VentaProducto[Unidades])
+// formato: #,0
+
+Costo Insumos =
+SUM(VentaProducto[CostoInsumosMXN])
+// formato: \$#,0;-\$#,0;\$#,0
+
+Merma =
+SUM(VentaProducto[MermaMXN])
+// formato: \$#,0;-\$#,0;\$#,0
+
+Unidades Mermadas =
+SUM(VentaProducto[MermaUnidades])
+// formato: #,0
+
+Margen Productos =
+[Venta Productos] - [Costo Insumos] - [Merma]
+// formato: \$#,0;-\$#,0;\$#,0
+
+Margen Productos % =
+DIVIDE([Margen Productos], [Venta Productos])
+// formato: 0.0%
+
+Merma % Venta =
+DIVIDE([Merma], [Venta Productos])
+// formato: 0.00%
+
+% del Margen Total =
+DIVIDE([Margen Productos], CALCULATE([Margen Productos], ALL(Producto)))
+// formato: 0.0%
+
+% de la Merma Total =
+DIVIDE([Merma], CALCULATE([Merma], ALL(Producto)))
+// formato: 0.0%
+
+Meta de Merma Alameda =
+CALCULATE(MAX(Accion[MetaKPI]), Accion[AccionID] = "A02")
+// formato: 0.0%
+
+Diagnóstico Producto =
+SWITCH(TRUE(), ISBLANK([Venta Productos]), BLANK(), [Merma % Venta] >= 0.06, "Gasto: merma alta",
+    [Margen Productos %] >= 0.72, "Motor de ganancia", [Margen Productos %] < 0.56, "Margen bajo", "Equilibrado")
+// formato: texto
+
+
+// ===== 4 Merch y Halloween =====
+Venta Merch =
+CALCULATE([Venta Productos], Producto[Categoria] = "Merch")
+// formato: \$#,0;-\$#,0;\$#,0
+
+Margen Merch =
+CALCULATE([Margen Productos], Producto[Categoria] = "Merch")
+// formato: \$#,0;-\$#,0;\$#,0
+
+Margen Merch % =
+DIVIDE([Margen Merch], [Venta Merch])
+// formato: 0.0%
+
+Margen Vaso Halloween =
+CALCULATE([Margen Productos], Producto[Producto] = "Vaso coleccionable Halloween")
+// formato: \$#,0;-\$#,0;\$#,0
+
+Venta Temporada =
+CALCULATE([Venta Productos], Producto[Categoria] = "Temporada Halloween", REMOVEFILTERS(Calendario))
+// formato: \$#,0;-\$#,0;\$#,0
+
+Margen Temporada =
+CALCULATE([Margen Productos], Producto[Categoria] = "Temporada Halloween", REMOVEFILTERS(Calendario))
+// formato: \$#,0;-\$#,0;\$#,0
+
+
+// ===== 5 Campaña =====
+Cumplimiento Octubre =
+CALCULATE([Cumplimiento], REMOVEFILTERS(Calendario), VentaMensual[MesID] = 202610)
+// formato: 0.0%
+
+Cumplimiento Resto del Año =
+CALCULATE([Cumplimiento], REMOVEFILTERS(Calendario), VentaMensual[MesID] <> 202610, VentaMensual[MesID] <= 202612)
+// formato: 0.0%
+
+Aumento Estimado =
+[Cumplimiento Octubre] - [Cumplimiento Resto del Año]
+// formato: 0.0%
+
+Venta Incremental =
+SUMX(VALUES(Sucursal[SucursalID]), MAX(0, [Aumento Estimado]) * CALCULATE([Meta Venta], REMOVEFILTERS(Calendario), VentaMensual[MesID] = 202610))
+// formato: \$#,0;-\$#,0;\$#,0
+
+Margen % Octubre =
+CALCULATE([Margen Productos %], REMOVEFILTERS(Calendario), VentaProducto[MesID] = 202610)
+// formato: 0.0%
+
+Margen Incremental =
+SUMX(VALUES(Sucursal[SucursalID]), MAX(0, [Aumento Estimado]) * CALCULATE([Meta Venta], REMOVEFILTERS(Calendario), VentaMensual[MesID] = 202610) * [Margen % Octubre])
+// formato: \$#,0;-\$#,0;\$#,0
+
+Gasto Campaña =
+CALCULATE(SUM(Campana[GastoMXN]), ALL(Campana))
+// formato: \$#,0;-\$#,0;\$#,0
+
+Gasto Campaña Asignado =
+[Gasto Campaña] * DIVIDE([Venta Temporada], CALCULATE([Venta Temporada], ALL(Sucursal)))
+// formato: \$#,0;-\$#,0;\$#,0
+
+Contribución Neta Campaña =
+[Margen Incremental] - [Gasto Campaña Asignado]
+// formato: \$#,0;-\$#,0;\$#,0
+
+ROI Campaña =
+DIVIDE([Contribución Neta Campaña], [Gasto Campaña Asignado])
+// formato: 0.0"x"
+
+Clientes Nuevos =
+SUM(Campana[ClientesNuevos])
+// formato: #,0
+
+CAC =
+DIVIDE(SUM(Campana[GastoMXN]), [Clientes Nuevos])
+// formato: \$#,0.00;-\$#,0.00;\$#,0.00
+
+Contribución por Cliente =
+DIVIDE(SUMX(Campana, (Campana[TicketNetoMXN] - Campana[CostoVariableMXN]) * Campana[ClientesNuevos]) - SUM(Campana[GastoMXN]), [Clientes Nuevos])
+// formato: \$#,0.00;-\$#,0.00;\$#,0.00
+
+
+// ===== 6 Pronóstico 2027 =====
+Venta 2026 (base) =
+SUM(Pronostico[Venta2026])
+// formato: \$#,0;-\$#,0;\$#,0
+
+Pronóstico 2027 =
+VAR g = [Valor Crecimiento]
+RETURN SUMX(Pronostico, Pronostico[Venta2026] * (1 + g))
+// formato: \$#,0;-\$#,0;\$#,0
+
+Meta 2027 =
+SUM(Pronostico[Meta2027])
+// formato: \$#,0;-\$#,0;\$#,0
+
+Pronóstico Meses con Meta =
+VAR g = [Valor Crecimiento]
+RETURN SUMX(FILTER(Pronostico, NOT ISBLANK(Pronostico[Meta2027])), Pronostico[Venta2026] * (1 + g))
+// formato: \$#,0;-\$#,0;\$#,0
+
+Brecha a Cerrar =
+VAR g = [Valor Crecimiento]
+RETURN SUMX(FILTER(Pronostico, NOT ISBLANK(Pronostico[Meta2027])), MAX(0, Pronostico[Meta2027] - Pronostico[Venta2026] * (1 + g)))
+// formato: \$#,0;-\$#,0;\$#,0
+
+Probabilidad de Cumplir Meta =
+VAR g = [Valor Crecimiento]
+RETURN
+    AVERAGEX(
+        FILTER(Pronostico, NOT ISBLANK(Pronostico[Meta2027])),
+        VAR sid = Pronostico[SucursalID]
+        VAR b = Pronostico[Venta2026] * (1 + g)
+        VAR s = CALCULATE(
+                STDEVX.S(VentaMensual, DIVIDE(VentaMensual[VentaRealMXN], VentaMensual[MetaVentaMXN])),
+                REMOVEFILTERS(Calendario), REMOVEFILTERS(Sucursal), VentaMensual[SucursalID] = sid)
+        RETURN 1 - NORM.DIST(Pronostico[Meta2027], b, b * s, TRUE)
+    )
+// formato: 0%
+
+Utilidad Operativa 2027 =
+VAR g = [Valor Crecimiento]
+RETURN SUMX(Pronostico, Pronostico[Venta2026] * (1 + g) * (1 - Pronostico[CostoPct2026]) - RELATED(Sucursal[GastoFijoMensualMXN]))
+// formato: \$#,0;-\$#,0;\$#,0
+
+Venta Diaria Necesaria =
+SUMX(MetaMensual, DIVIDE(MetaMensual[MetaVentaMXN], MetaMensual[DiasMes]))
+// formato: \$#,0;-\$#,0;\$#,0
+
+Visitas Diarias Necesarias =
+DIVIDE([Venta Diaria Necesaria], [Valor Ticket])
+// formato: #,0
+
+Ticket Necesario si Cae Afluencia =
+IF(NOT ISEMPTY(MetaMensual), DIVIDE([Valor Ticket], 1 - [Valor Caída Afluencia]))
+// formato: \$#,0.00;-\$#,0.00;\$#,0.00
+
+
+// ===== 7 Seguimiento =====
+Meta Semanal =
+SUM(Seguimiento[MetaSemanalMXN])
+// formato: \$#,0;-\$#,0;\$#,0
+
+Venta Semanal =
+SUM(Seguimiento[VentaRealMXN])
+// formato: \$#,0;-\$#,0;\$#,0
+
+Cumplimiento Acumulado Semanal =
+DIVIDE([Venta Semanal], CALCULATE([Meta Semanal], NOT ISBLANK(Seguimiento[VentaRealMXN])))
+// formato: 0.0%
+
+Semanas Capturadas =
+COUNTROWS(FILTER(Seguimiento, NOT ISBLANK(Seguimiento[VentaRealMXN]))) + 0
+// formato: 0
+
+Ticket Promedio Semanal =
+DIVIDE([Venta Semanal], SUM(Seguimiento[Tickets]))
+// formato: \$#,0.00;-\$#,0.00;\$#,0.00
+
+Meta Indicador de Costo =
+CALCULATE(MAX(Accion[MetaKPI]), Accion[TipoAccion] = "Costo")
+// formato: 0.0%
+
+Diagnóstico Semana =
+VAR v = [Venta Semanal]
+VAR ind = MAX(Seguimiento[IndicadorCostoPct])
+VAR metaInd = [Meta Indicador de Costo]
+RETURN
+    SWITCH(TRUE(),
+        ISBLANK([Meta Semanal]), BLANK(),
+        ISBLANK(v), "Pendiente de captura",
+        NOT ISBLANK(ind) && NOT ISBLANK(metaInd) && ind > metaInd, "Fuga de costo",
+        v >= [Meta Semanal], "En meta",
+        ISBLANK(SUM(Seguimiento[Tickets])), "Capturar tickets",
+        [Ticket Promedio Semanal] < [Valor Ticket], "Cayó el ticket: upsell y venta cruzada",
+        "Faltan visitas: combos y pauta")
+// formato: texto

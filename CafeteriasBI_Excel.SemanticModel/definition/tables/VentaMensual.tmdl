@@ -1,0 +1,94 @@
+table VentaMensual
+	lineageTag: 3260f2b7-5401-39c5-2ba8-42cabbb77e49
+
+	column MesID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f39f6b5b-4d9f-5ab7-4ee5-976ebfd4bbe7
+		summarizeBy: none
+		sourceColumn: MesID
+
+		annotation SummarizationSetBy = User
+
+	column SucursalID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fca102fb-5f35-0bf4-4b61-5a637045acc4
+		summarizeBy: none
+		sourceColumn: SucursalID
+
+		annotation SummarizationSetBy = User
+
+	column MetaVentaMXN
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: bd54fb9c-6a30-60ac-4a9b-7ff3b02c7955
+		summarizeBy: none
+		sourceColumn: MetaVentaMXN
+
+		annotation SummarizationSetBy = User
+
+	column VentaRealMXN
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: b3c31734-9de3-9707-4c9a-18cb69c9864a
+		summarizeBy: none
+		sourceColumn: VentaRealMXN
+
+		annotation SummarizationSetBy = User
+
+	column CostoMetaPct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 33a3d844-1a6e-e752-35a0-a8290bb9ad05
+		summarizeBy: none
+		sourceColumn: CostoMetaPct
+
+		annotation SummarizationSetBy = User
+
+	column CostoRealPct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b5eb9857-13b2-913a-45df-8307d3382d75
+		summarizeBy: none
+		sourceColumn: CostoRealPct
+
+		annotation SummarizationSetBy = User
+
+	column CostoRealMXN
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 3fe0ac4c-f5e2-ad37-37e2-9c0187cc275d
+		summarizeBy: none
+		sourceColumn: CostoRealMXN
+
+		annotation SummarizationSetBy = User
+
+	column CostoMaximoMXN
+		dataType: double
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 03f9d313-9ff2-1a72-8300-6622996f32ee
+		summarizeBy: none
+		sourceColumn: CostoMaximoMXN
+
+		annotation SummarizationSetBy = User
+
+	partition VentaMensual = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(RutaExcel), null, true),
+				    Datos = Origen{[Item = "fact_VentaMensual", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"MesID", "SucursalID", "MetaVentaMXN", "VentaRealMXN", "CostoMetaPct", "CostoRealPct"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"MesID", Int64.Type}, {"SucursalID", Int64.Type}, {"MetaVentaMXN", type number}, {"VentaRealMXN", type number}, {"CostoMetaPct", type number}, {"CostoRealPct", type number}}),
+				    CostoReal = Table.AddColumn(Tipos, "CostoRealMXN", each Number.Round([VentaRealMXN] * [CostoRealPct], 0, RoundingMode.AwayFromZero), type number),
+				    CostoMax = Table.AddColumn(CostoReal, "CostoMaximoMXN", each Number.Round([VentaRealMXN] * [CostoMetaPct], 0, RoundingMode.AwayFromZero), type number)
+				in
+				    CostoMax
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

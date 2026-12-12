@@ -1,0 +1,7 @@
+expression RutaExcel = "C:\Users\nargy\OneDrive\Documentos\CafeteriasBI_Excel_PowerBI\CafeteriasBI_Excel\Base_de_datos_CafeteriasBI_homologada.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5f1195d5-8bfe-653f-b00e-1f8508bf9201
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navegación
+

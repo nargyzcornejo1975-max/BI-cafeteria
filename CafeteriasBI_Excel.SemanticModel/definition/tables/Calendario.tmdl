@@ -1,0 +1,95 @@
+table Calendario
+	lineageTag: b3172e84-61cf-b8ff-2f3c-c40e1df9e0fe
+
+	column MesID
+		dataType: int64
+		formatString: 0
+		lineageTag: 5088b288-f397-be64-5232-d4318efb20dc
+		summarizeBy: none
+		sourceColumn: MesID
+
+		annotation SummarizationSetBy = User
+
+	column FechaInicioMes
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 1f48e953-ccce-6321-f443-7cd9e1df3ba3
+		summarizeBy: none
+		sourceColumn: FechaInicioMes
+
+		variation Variation
+			isDefault
+			relationship: 12c9262e-c609-4a3b-a1b0-771c87ba0c76
+			defaultHierarchy: LocalDateTable_3dbd2601-8d8e-4d11-8275-dd5f8ec318cd.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 7be27acd-6bbc-079e-fe53-c10efaf19489
+		summarizeBy: none
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = User
+
+	column NumMes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7bd5139e-4016-f06e-e4f4-ac31b03037d1
+		summarizeBy: none
+		sourceColumn: NumMes
+
+		annotation SummarizationSetBy = User
+
+	column Mes
+		dataType: string
+		lineageTag: 78592ee2-f58d-7514-7f97-351a1cccd515
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: NumMes
+
+		annotation SummarizationSetBy = User
+
+	column Trimestre
+		dataType: string
+		lineageTag: a656ebea-885a-5769-afe7-321be6c858bb
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = User
+
+	column AnioMes
+		dataType: string
+		lineageTag: 8e4bc1a1-6bfe-9cf2-95e2-bc21d7d1772b
+		summarizeBy: none
+		sourceColumn: AnioMes
+
+		annotation SummarizationSetBy = User
+
+	column DiasMes
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e91fb83-eabe-3ca5-07bc-25692e6f0a56
+		summarizeBy: none
+		sourceColumn: DiasMes
+
+		annotation SummarizationSetBy = User
+
+	partition Calendario = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(RutaExcel), null, true),
+				    Datos = Origen{[Item = "dim_Calendario", Kind = "Table"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"MesID", "FechaInicioMes", "Anio", "NumMes", "NombreMes", "Trimestre", "AnioMes", "DiasMes"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"MesID", Int64.Type}, {"FechaInicioMes", type date}, {"Anio", Int64.Type}, {"NumMes", Int64.Type}, {"NombreMes", type text}, {"Trimestre", type text}, {"AnioMes", type text}, {"DiasMes", Int64.Type}}),
+				    Nombres = Table.RenameColumns(Tipos, {{"NombreMes", "Mes"}})
+				in
+				    Nombres
+
+	annotation PBI_ResultType = Table
+
