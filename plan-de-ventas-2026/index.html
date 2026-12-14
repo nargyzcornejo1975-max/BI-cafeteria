@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan de Ventas 2026</title>
+<meta name="claude:search" content="Presentación interactiva del plan estratégico de ventas de septiembre a diciembre 2026, con portada, hoja de inicio con la vista global y una diapositiva por mes. Botones para saltar entre meses, flechas del teclado y pantalla completa. Fondo negro con acentos rojos, gráficas de barras, línea de ticket y anillos de participación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&family=Inter:wght@400;500;600&display=swap">
+<style>
+
+body { font-family: 'Inter', Arial, sans-serif; color: #F3F1EC; }
+section { padding: 128px 128px 160px; background: #0B0B0D; box-sizing: border-box; }
+h1, h2, h3 { font-family: 'Sora', Arial, sans-serif; margin: 0; color: #F3F1EC; font-weight: 600; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+.eb { font-size: 24px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #E5202E; }
+.lb { font-size: 24px; font-weight: 500; color: #A1A0A8; }
+.so { font-family: 'Sora', Arial, sans-serif; font-weight: 600; color: #F3F1EC; }
+.card { background: #151518; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 8px; }
+.foot-l { position: absolute; left: 128px; bottom: 64px; width: 1300px; font-size: 24px; color: #A1A0A8; }
+.foot-l .r { color: #E5202E; }
+.foot-r { position: absolute; right: 128px; bottom: 64px; width: 300px; text-align: right; font-family: 'Sora', Arial, sans-serif; font-size: 24px; font-weight: 600; color: #A1A0A8; }
+.glow { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+/* portada */
+.cover { padding: 128px; }
+.cv { display: flex; flex-direction: column; width: 880px; margin-top: 64px; }
+.cv-t { font-size: 100px; font-weight: 700; line-height: 1.04; letter-spacing: -3px; margin-top: 24px; }
+.cv-t .r { color: #E5202E; }
+.cv-s { font-size: 30px; color: #A1A0A8; margin-top: 28px; line-height: 1.4; }
+.cv-k { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.cv-k .card { padding: 24px; border-radius: 24px; }
+.cv-v { font-family: 'Sora', Arial, sans-serif; font-size: 32px; font-weight: 600; color: #F3F1EC; }
+.cta { display: flex; gap: 12px; margin-top: 48px; align-items: center; }
+.btn { font-size: 26px; font-weight: 600; background: #E5202E; color: #FFF6F4; padding: 18px 34px; border-radius: 999px; }
+.ch { font-size: 24px; font-weight: 600; border: 2px solid #3A3A42; padding: 14px 24px; border-radius: 999px; color: #F3F1EC; }
+.dn { position: absolute; left: 1160px; top: 260px; width: 600px; height: 600px; }
+.dn-v { position: absolute; left: 1310px; top: 514px; width: 300px; text-align: center; font-family: 'Sora', Arial, sans-serif; font-size: 64px; font-weight: 700; color: #F3F1EC; }
+.dn-l { position: absolute; left: 1310px; top: 600px; width: 300px; text-align: center; font-size: 24px; color: #A1A0A8; }
+.dn-t { position: absolute; width: 160px; text-align: center; font-size: 24px; font-weight: 600; color: #F3F1EC; line-height: 1.25; }
+
+/* inicio */
+.ih { display: flex; justify-content: space-between; align-items: center; }
+.h2 { font-size: 52px; letter-spacing: -1px; line-height: 1.1; margin-top: 20px; }
+.kp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+.kp .card { padding: 24px 28px; border-radius: 24px; }
+.kv { font-family: 'Sora', Arial, sans-serif; font-size: 44px; font-weight: 600; color: #F3F1EC; }
+.kv.r { color: #E5202E; }
+.ch2 { display: grid; grid-template-columns: 960px 1fr; gap: 24px; margin-top: 20px; }
+.chart { position: relative; height: 260px; }
+.svgc { position: absolute; left: 0; top: 0; }
+.bv { position: absolute; width: 180px; text-align: center; font-family: 'Sora', Arial, sans-serif; font-size: 26px; font-weight: 600; color: #F3F1EC; }
+.bm { position: absolute; width: 180px; text-align: center; font-size: 24px; color: #A1A0A8; }
+.mb { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+.mbc { background: #151518; border-radius: 22px; padding: 16px 24px; display: flex; flex-direction: column; gap: 8px; }
+.mbc-top { display: flex; justify-content: space-between; align-items: baseline; }
+.mbc-m { font-family: 'Sora', Arial, sans-serif; font-size: 30px; font-weight: 600; color: #F3F1EC; }
+.mbc-v { font-size: 24px; font-weight: 600; color: #A1A0A8; }
+.trk { height: 8px; background: #26262B; border-radius: 4px; }
+.fil { height: 8px; border-radius: 4px; background: #5C5C66; }
+.fil.r { background: #E5202E; }
+.mbc-l { font-size: 24px; color: #A1A0A8; }
+
+/* mes */
+.nav { display: flex; gap: 10px; }
+.pl { font-size: 24px; font-weight: 600; padding: 10px 24px; border-radius: 999px; background: #151518; color: #A1A0A8; }
+.pl.on { background: #E5202E; color: #FFF6F4; }
+.pl.home { background: #F3F1EC; color: #0B0B0D; }
+.mh { margin-top: 28px; display: flex; flex-direction: column; gap: 8px; }
+.h2m { font-size: 48px; letter-spacing: -1px; line-height: 1.1; }
+.mg { display: grid; grid-template-columns: 700px 1fr; gap: 40px; margin-top: 28px; }
+.ml { display: flex; flex-direction: column; gap: 20px; }
+.hero { background: #151518; border-radius: 32px; padding: 40px; display: flex; gap: 28px; align-items: center; }
+.ring { position: relative; width: 180px; height: 180px; }
+.ring-v { position: absolute; left: 0; top: 52px; width: 180px; text-align: center; font-family: 'Sora', Arial, sans-serif; font-size: 32px; font-weight: 700; color: #F3F1EC; }
+.ring-l { position: absolute; left: 0; top: 96px; width: 180px; text-align: center; font-size: 24px; color: #A1A0A8; }
+.hr { display: flex; flex-direction: column; gap: 6px; }
+.hv { font-family: 'Sora', Arial, sans-serif; font-size: 64px; font-weight: 700; color: #F3F1EC; letter-spacing: -2px; }
+.hs { font-size: 26px; color: #A1A0A8; }
+.hvar { font-size: 24px; font-weight: 600; color: #E5202E; margin-top: 6px; }
+.k3 { background: #151518; border-radius: 32px; padding: 28px 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.k3c { display: flex; flex-direction: column; gap: 6px; }
+.k3v { font-family: 'Sora', Arial, sans-serif; font-size: 40px; font-weight: 600; color: #F3F1EC; }
+.spark { width: 180px; height: 56px; margin-top: 8px; }
+.mr { display: flex; flex-direction: column; gap: 12px; }
+.st { background: #151518; border-radius: 24px; padding: 20px 24px; display: flex; gap: 20px; align-items: center; }
+.ic { width: 56px; height: 56px; border-radius: 16px; background: #2A1215; display: flex; align-items: center; justify-content: center; }
+.ic x-icon { width: 30px; height: 30px; color: #E5202E; }
+.st-b { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.st-p { font-size: 28px; font-weight: 600; color: #F3F1EC; }
+.st-a { font-size: 24px; color: #A1A0A8; }
+.st-o { font-family: 'Sora', Arial, sans-serif; font-size: 30px; font-weight: 700; color: #E5202E; text-align: right; min-width: 150px; }
+
+/* elementos Neón */
+.cv-bars { position: absolute; left: 1180px; top: 400px; width: 600px; height: 520px; }
+.cv-lbl { position: absolute; width: 150px; font-size: 24px; font-weight: 600; text-align: center; color: #A1A0A8; }
+.sticker { position: absolute; left: 1540px; top: 120px; width: 240px; height: 240px; }
+.sticker-t { position: absolute; left: 1540px; top: 194px; width: 240px; font-family: 'Sora', Arial, sans-serif; font-size: 34px; font-weight: 800; color: #0B0B0D; text-align: center; line-height: 1.1; transform: rotate(-12deg); }
+.mbc { border-top: 6px solid #E5202E; }
+.mbc-n { font-size: 24px; font-weight: 700; color: #0B0B0D; background: #F3E9D7; padding: 2px 12px; border-radius: 999px; }
+.hero.grad { background: linear-gradient(135deg, #E5202E, #7E1030); }
+.grad .lb, .grad .hs { color: #FFE9EA; }
+.grad .hv { color: #FFF6F4; }
+.grad .hvar { color: #0B0B0D; background: #F3E9D7; padding: 4px 14px; border-radius: 999px; align-self: flex-start; }
+.grad .ring-v { color: #FFF6F4; }
+.grad .ring-l { color: #FFE9EA; }
+.pl { border: 2px solid #26262B; }
+.pl.on { border-color: #E5202E; }
+.pl.home { border-color: #F3F1EC; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes spinin { from { opacity: 0; transform: rotate(-40deg); } to { opacity: 1; transform: rotate(0deg); } }
+.rise { animation: rise 650ms cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+.fade { animation: fadein 900ms ease both; animation-delay: 200ms; }
+.spin { animation: spinin 1000ms cubic-bezier(.2,.8,.2,1) both; }
+
+
+html,body{margin:0;height:100%;background:#050506;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+.slide.active{display:block}
+.slide h1,.slide h2,.slide h3{margin:0}
+.slide a{cursor:pointer}
+.slide .pl,.slide .ch,.slide .btn,.slide .mbc{cursor:pointer;transition:transform .15s ease,filter .15s ease,box-shadow .15s}
+.slide .pl:hover,.slide .ch:hover,.slide .btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.slide .mbc:hover{box-shadow:0 0 0 2px #E5202E inset;transform:translateY(-3px)}
+.slide .pl a,.slide .ch a,.slide .btn a{display:block}
+.ic{display:flex;align-items:center;justify-content:center}
+.xi{width:30px;height:30px;color:#E5202E}
+.nav{flex-wrap:wrap}
+#inicio .h2{margin-top:28px}
+#ui{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;align-items:center;font:600 14px Inter,Arial,sans-serif;color:#A1A0A8;opacity:.35;transition:opacity .2s;z-index:9}
+#ui:hover{opacity:1}
+#ui button{background:#151518;color:#F3F1EC;border:1px solid #2A2A2E;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}
+#ui button:hover{border-color:#E5202E}
+@media print{html,body{overflow:visible;height:auto}#ui{display:none}#stage{position:static;transform:none!important}.slide{display:block;position:relative;break-after:page}}
+
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="portada" class="slide cover" lang="es" data-transition="fade">
+<svg class="glow" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label="Fondo decorativo">
+<defs><radialGradient id="gw" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E5202E" stop-opacity=".38"/><stop offset="1" stop-color="#E5202E" stop-opacity="0"/></radialGradient></defs>
+<defs><radialGradient id="gw2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8E1230" stop-opacity=".35"/><stop offset="1" stop-color="#8E1230" stop-opacity="0"/></radialGradient></defs>
+<circle cx="1600" cy="380" r="600" fill="url(#gw)"/>
+<circle cx="120" cy="1040" r="520" fill="url(#gw2)"/>
+<circle cx="1600" cy="380" r="300" fill="none" stroke="#F3F1EC" stroke-opacity=".07" stroke-width="2"/>
+<circle cx="1600" cy="380" r="430" fill="none" stroke="#F3F1EC" stroke-opacity=".05" stroke-width="2"/>
+</svg>
+<svg class="cv-bars rise" width="600" height="520" viewBox="0 0 600 520" aria-label="Barras de la meta de venta de septiembre a diciembre; noviembre, en rojo, es la más alta">
+<defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5A66"/><stop offset="1" stop-color="#9E1424"/></linearGradient></defs>
+<rect x="10" y="123" width="120" height="347" rx="22" fill="#F3F1EC" fill-opacity=".14"/><rect x="170" y="97" width="120" height="373" rx="22" fill="#F3F1EC" fill-opacity=".14"/><rect x="330" y="70" width="120" height="400" rx="22" fill="url(#cb)" fill-opacity="1"/><rect x="490" y="101" width="120" height="369" rx="22" fill="#F3F1EC" fill-opacity=".14"/>
+</svg>
+<p class="cv-lbl" style="left:1175px;top:888px">SEP</p><p class="cv-lbl" style="left:1175px;top:479px;color:#F3F1EC">$2.17 M</p><p class="cv-lbl" style="left:1335px;top:888px">OCT</p><p class="cv-lbl" style="left:1335px;top:453px;color:#F3F1EC">$2.33 M</p><p class="cv-lbl" style="left:1495px;top:888px">NOV</p><p class="cv-lbl" style="left:1495px;top:426px;color:#E5202E">$2.50 M</p><p class="cv-lbl" style="left:1655px;top:888px">DIC</p><p class="cv-lbl" style="left:1655px;top:457px;color:#F3F1EC">$2.31 M</p>
+<div class="sticker" style="border-radius:50%;background:#F3E9D7"></div>
+<p class="sticker-t">SEP–DIC<br>2026</p>
+<div class="cv">
+<p class="eb rise" style="--i:0">Plan estratégico de ventas</p>
+<h1 class="cv-t rise" style="--i:1">Cuatro meses,<br><span class="r">una meta.</span></h1>
+<p class="cv-s rise" style="--i:2">Septiembre – Diciembre 2026 · comparación mensual, números y estrategias en una sola vista.</p>
+<div class="cv-k">
+<div class="card rise" style="--i:3"><p class="lb">Meta del periodo</p><p class="cv-v">$9,311,161</p></div>
+<div class="card rise" style="--i:4"><p class="lb">Mes pico</p><p class="cv-v">Noviembre</p></div>
+<div class="card rise" style="--i:5"><p class="lb">Ticket promedio</p><p class="cv-v">$195 → $210</p></div>
+</div>
+<div class="cta rise" style="--i:6">
+<p class="btn"><a href="#inicio" data-go="inicio">Entrar al dashboard →</a></p>
+<p class="ch"><a href="#septiembre" data-go="septiembre">Sep</a></p>
+<p class="ch"><a href="#octubre" data-go="octubre">Oct</a></p>
+<p class="ch"><a href="#noviembre" data-go="noviembre">Nov</a></p>
+<p class="ch"><a href="#diciembre" data-go="diciembre">Dic</a></p>
+</div>
+</div>
+
+</section>
+
+<section class="slide" id="inicio" lang="es" data-transition="fade" style="padding:112px 128px 112px">
+<svg class="glow" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label="Fondo decorativo">
+<defs><radialGradient id="gs" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E5202E" stop-opacity=".16"/><stop offset="1" stop-color="#E5202E" stop-opacity="0"/></radialGradient></defs>
+<circle cx="1820" cy="60" r="560" fill="url(#gs)"/>
+</svg>
+<div class="nav"><p class="pl home"><a href="#portada" data-go="portada">← Portada</a></p><p class="pl on"><a href="#inicio" data-go="inicio">Global</a></p><p class="pl"><a href="#septiembre" data-go="septiembre">Septiembre</a></p><p class="pl"><a href="#octubre" data-go="octubre">Octubre</a></p><p class="pl"><a href="#noviembre" data-go="noviembre">Noviembre</a></p><p class="pl"><a href="#diciembre" data-go="diciembre">Diciembre</a></p></div>
+<h2 class="h2">Noviembre lidera la meta</h2>
+<div class="kp">
+<div class="card rise" style="--i:0"><p class="lb">Meta total</p><p class="kv">$9,311,161</p></div>
+<div class="card rise" style="--i:1"><p class="lb">Venta diaria promedio</p><p class="kv">$76,321</p></div>
+<div class="card rise" style="--i:2"><p class="lb">Invitados del periodo</p><p class="kv">45,407</p></div>
+<div class="card rise" style="--i:3"><p class="lb">Ticket promedio</p><p class="kv r">$195 → $210</p></div>
+</div>
+<div class="ch2">
+<div class="card rise" style="--i:4"><p class="lb">Meta de venta por mes · noviembre es el pico</p><div class="chart" style="width:904px">
+<svg class="svgc" width="904" height="260" viewBox="0 0 904 260" aria-label="Barras de la meta de venta por mes; noviembre, en rojo, es la más alta">
+<defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4A57"/><stop offset="1" stop-color="#B3121D"/></linearGradient></defs>
+<line x1="0" y1="210" x2="904" y2="210" stroke="#26262B" stroke-width="2"/>
+<rect x="53" y="62" width="120" height="148" rx="14" fill="#3A3A42"/><rect x="279" y="51" width="120" height="159" rx="14" fill="#3A3A42"/><rect x="505" y="40" width="120" height="170" rx="14" fill="url(#rg)"/><rect x="731" y="53" width="120" height="157" rx="14" fill="#3A3A42"/>
+</svg>
+<p class="bv" style="left:23px;top:22px;">$2.17 M</p><p class="bm" style="left:23px;top:224px">Septiembre</p><p class="bv" style="left:249px;top:11px;">$2.33 M</p><p class="bm" style="left:249px;top:224px">Octubre</p><p class="bv" style="left:475px;top:0px;color:#E5202E">$2.50 M</p><p class="bm" style="left:475px;top:224px">Noviembre</p><p class="bv" style="left:701px;top:13px;">$2.31 M</p><p class="bm" style="left:701px;top:224px">Diciembre</p>
+</div></div>
+<div class="card rise" style="--i:5"><p class="lb">Ticket promedio · sube $15 en el periodo</p><div class="chart" style="width:624px">
+<svg class="svgc" width="624" height="260" viewBox="0 0 624 260" aria-label="Línea del ticket promedio: 195, 205, 210 y 210 pesos">
+<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5202E" stop-opacity=".35"/><stop offset="1" stop-color="#E5202E" stop-opacity="0"/></linearGradient></defs>
+<line x1="0" y1="210" x2="624" y2="210" stroke="#26262B" stroke-width="2"/>
+<path d="M70,210 L70,150 L230,100 L394,75 L554,75 L554,210 Z" fill="url(#ag)"/>
+<polyline points="70,150 230,100 394,75 554,75" fill="none" stroke="#E5202E" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="70" cy="150" r="11" fill="#0B0B0D" stroke="#E5202E" stroke-width="5"/><circle cx="230" cy="100" r="11" fill="#0B0B0D" stroke="#E5202E" stroke-width="5"/><circle cx="394" cy="75" r="11" fill="#0B0B0D" stroke="#E5202E" stroke-width="5"/><circle cx="554" cy="75" r="11" fill="#0B0B0D" stroke="#E5202E" stroke-width="5"/>
+</svg>
+<p class="bv" style="left:-20px;top:98px">$195</p><p class="bm" style="left:-20px;top:224px">Sep</p><p class="bv" style="left:140px;top:48px">$205</p><p class="bm" style="left:140px;top:224px">Oct</p><p class="bv" style="left:304px;top:23px">$210</p><p class="bm" style="left:304px;top:224px">Nov</p><p class="bv" style="left:464px;top:23px">$210</p><p class="bm" style="left:464px;top:224px">Dic</p>
+</div></div>
+</div>
+<div class="mb">
+<div class="mbc rise" style="--i:6">
+<div class="mbc-top"><p class="mbc-m"><a href="#septiembre" data-go="septiembre">Septiembre →</a></p><p class="mbc-n">01</p></div>
+<p class="mbc-v">$2,170,698</p>
+<div class="trk"><div class="fil" style="width:87%"></div></div>
+<p class="mbc-l">23.3% del periodo</p>
+</div>
+<div class="mbc rise" style="--i:7">
+<div class="mbc-top"><p class="mbc-m"><a href="#octubre" data-go="octubre">Octubre →</a></p><p class="mbc-n">02</p></div>
+<p class="mbc-v">$2,332,768</p>
+<div class="trk"><div class="fil" style="width:94%"></div></div>
+<p class="mbc-l">25.1% del periodo</p>
+</div>
+<div class="mbc rise" style="--i:8">
+<div class="mbc-top"><p class="mbc-m"><a href="#noviembre" data-go="noviembre">Noviembre →</a></p><p class="mbc-n">03</p></div>
+<p class="mbc-v">$2,500,000</p>
+<div class="trk"><div class="fil r" style="width:100%"></div></div>
+<p class="mbc-l">26.8% del periodo</p>
+</div>
+<div class="mbc rise" style="--i:9">
+<div class="mbc-top"><p class="mbc-m"><a href="#diciembre" data-go="diciembre">Diciembre →</a></p><p class="mbc-n">04</p></div>
+<p class="mbc-v">$2,307,695</p>
+<div class="trk"><div class="fil" style="width:93%"></div></div>
+<p class="mbc-l">24.8% del periodo</p>
+</div>
+</div>
+
+</section>
+
+<section class="slide" id="septiembre" lang="es" data-transition="fade">
+<svg class="glow" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label="Fondo decorativo">
+<defs><radialGradient id="gs" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E5202E" stop-opacity=".16"/><stop offset="1" stop-color="#E5202E" stop-opacity="0"/></radialGradient></defs>
+<circle cx="1820" cy="60" r="560" fill="url(#gs)"/>
+</svg>
+<div class="nav"><p class="pl home"><a href="#inicio" data-go="inicio">← Global</a></p><p class="pl on"><a href="#septiembre" data-go="septiembre">Septiembre</a></p><p class="pl"><a href="#octubre" data-go="octubre">Octubre</a></p><p class="pl"><a href="#noviembre" data-go="noviembre">Noviembre</a></p><p class="pl"><a href="#diciembre" data-go="diciembre">Diciembre</a></p></div>
+<div class="mh">
+<p class="eb">01 · Venta sugestiva</p>
+<h2 class="h2m">Septiembre exige elevar el valor de cada visita</h2>
+</div>
+<div class="mg">
+<div class="ml">
+<div class="hero grad rise" style="--i:0">
+<div class="ring">
+<svg class="svgc spin" width="180" height="180" viewBox="0 0 180 180" aria-label="Septiembre aporta 23.3% de la meta del periodo">
+<circle cx="90" cy="90" r="74" fill="none" stroke="#0B0B0D" stroke-opacity=".3" stroke-width="16"/>
+<circle cx="90" cy="90" r="74" fill="none" stroke="#F3E9D7" stroke-width="16" stroke-linecap="round" stroke-dasharray="108.3 465.0" transform="rotate(-90 90 90)"/>
+</svg>
+<p class="ring-v">23.3%</p>
+<p class="ring-l">del periodo</p>
+</div>
+<div class="hr">
+<p class="lb">Meta de venta</p>
+<p class="hv">$2,170,698</p>
+<p class="hs">$72,357 por día · 30 días</p>
+<p class="hvar">Arranque del plan</p>
+</div>
+</div>
+<div class="k3 rise" style="--i:1">
+<div class="k3c"><p class="lb">Ticket</p><p class="k3v">$195</p><svg class="spark" width="180" height="56" viewBox="0 0 180 56" aria-label="Ticket promedio de septiembre a diciembre; este mes en rojo"><rect x="0" y="11" width="34" height="45" rx="6" fill="#E5202E"/><rect x="46" y="9" width="34" height="47" rx="6" fill="#3A3A42"/><rect x="92" y="8" width="34" height="48" rx="6" fill="#3A3A42"/><rect x="138" y="8" width="34" height="48" rx="6" fill="#3A3A42"/></svg></div>
+<div class="k3c"><p class="lb">Invitados / mes</p><p class="k3v">11,132</p><svg class="spark" width="180" height="56" viewBox="0 0 180 56" aria-label="Invitados por mes de septiembre a diciembre; este mes en rojo"><rect x="0" y="11" width="34" height="45" rx="6" fill="#E5202E"/><rect x="46" y="10" width="34" height="46" rx="6" fill="#3A3A42"/><rect x="92" y="8" width="34" height="48" rx="6" fill="#3A3A42"/><rect x="138" y="12" width="34" height="44" rx="6" fill="#3A3A42"/></svg></div>
+<div class="k3c"><p class="lb">Invitados / día</p><p class="k3v">372</p><svg class="spark" width="180" height="56" viewBox="0 0 180 56" aria-label="Invitados por día de septiembre a diciembre; este mes en rojo"><rect x="0" y="11" width="34" height="45" rx="6" fill="#E5202E"/><rect x="46" y="12" width="34" height="44" rx="6" fill="#3A3A42"/><rect x="92" y="8" width="34" height="48" rx="6" fill="#3A3A42"/><rect x="138" y="13" width="34" height="43" rx="6" fill="#3A3A42"/></svg></div>
+</div>
+</div>
+<div class="mr">
+<p class="lb">Estrategias del mes</p>
+<div class="st rise" style="--i:2">
+<div class="ic"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+<div class="st-b"><p class="st-p">Venta sugestiva</p><p class="st-a">2 productos foco por turno.</p></div>
+<p class="st-o">≥ 80%</p>
+</div>
+<div class="st rise" style="--i:3">
+<div class="ic"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+<div class="st-b"><p class="st-p">Agrandado</p><p class="st-a">Ofrecer tamaño grande en bebidas elegibles.</p></div>
+<p class="st-o">≥ 30%</p>
+</div>
+<div class="st rise" style="--i:4">
+<div class="ic"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+<div class="st-b"><p class="st-p">Venta cruzada</p><p class="st-a">Proponer un complemento según la orden.</p></div>
+<p class="st-o">≥ 20%</p>
+</div>
+<div class="st rise" style="--i:5">
+<div class="ic"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 5-5"/></svg></div>
+<div class="st-b"><p class="st-p">Ticket promedio</p><p class="st-a">Revisar y corregir al cierre de cada día.</p></div>
+<p class="st-o">≥ $195</p>
+</div>
+</div>
+</div>
+<p class="foot-l"><span class="r">●</span> Enfoque: Venta sugestiva · seguimiento diario</p><p class="foot-r">03 / 06</p>
+
+</section>
+
+<section class="slide" id="octubre" lang="es" data-transition="fade">
+<svg class="glow" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label="Fondo decorativo">
+<defs><radialGradient id="gs" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E5202E" stop-opacity=".16"/><stop offset="1" stop-color="#E5202E" stop-opacity="0"/></radialGradient></defs>
+<circle cx="1820" cy="60" r="560" fill="url(#gs)"/>
+</svg>
+<div class="nav"><p class="pl home"><a href="#inicio" data-go="inicio">← Global</a></p><p class="pl"><a href="#septiembre" data-go="septiembre">Septiembre</a></p><p class="pl on"><a href="#octubre" data-go="octubre">Octubre</a></p><p class="pl"><a href="#noviembre" data-go="noviembre">Noviembre</a></p><p class="pl"><a href="#diciembre" data-go="diciembre">Diciembre</a></p></div>
+<div class="mh">
+<p class="eb">02 · Extras y venta cruzada</p>
+<h2 class="h2m">Octubre debe sumar $10 por cada invitado</h2>
+</div>
+<div class="mg">
+<div class="ml">
+<div class="hero grad rise" style="--i:0">
+<div class="ring">
+<svg class="svgc spin" width="180" height="180" viewBox="0 0 180 180" aria-label="Octubre aporta 25.1% de la meta del periodo">
+<circle cx="90" cy="90" r="74" fill="none" stroke="#0B0B0D" stroke-opacity=".3" stroke-width="16"/>
+<circle cx="90" cy="90" r="74" fill="none" stroke="#F3E9D7" stroke-width="16" stroke-linecap="round" stroke-dasharray="116.7 465.0" transform="rotate(-90 90 90)"/>
+</svg>
+<p class="ring-v">25.1%</p>
+<p class="ring-l">del periodo</p>
+</div>
+<div class="hr">
+<p class="lb">Meta de venta</p>
+<p class="hv">$2,332,768</p>
+<p class="hs">$75,251 por día · 31 días</p>
+<p class="hvar">+7.5% vs. septiembre</p>
+</div>
+</div>
+<div class="k3 rise" style="--i:1">
+<div class="k3c"><p class="lb">Ticket</p><p class="k3v">$205</p><svg class="spark" width="180" height="56" viewBox="0 0 180 56" aria-label="Ticket promedio de septiembre a diciembre; este mes en rojo"><rect x="0" y="11" width="34" height="45" rx="6" fill="#3A3A42"/><rect x="46" y="9" width="34" height="47" rx="6" fill="#E5202E"/><rect x="92" y="8" width="34" height="48" rx="6" fill="#3A3A42"/><rect x="138" y="8" width="34" height="48" rx="6" fill="#3A3A42"/></svg></div>
+<div class="k3c"><p class="lb">Invitados / mes</p><p class="k3v">11,380</p><svg class="spark" width="180" height="56" viewBox="0 0 180 56" aria-label="Invitados por mes de septiembre a diciembre; este mes en rojo"><rect x="0" y="11" width="34" height="45" rx="6" fill="#3A3A42"/><rect x="46" y="10" width="34" height="46" rx="6" fill="#E5202E"/><rect x="92" y="8" width="34" height="48" rx="6" fill="#3A3A42"/><rect x="138" y="12" width="34" height="44" rx="6" fill="#3A3A42"/></svg></div>
+<div class="k3c"><p class="lb">Invitados / día</p><p class="k3v">368</p><svg class="spark" width="180" height="56" viewBox="0 0 180 56" aria-label="Invitados por día de septiembre a diciembre; este mes en rojo"><rect x="0" y="11" width="34" height="45" rx="6" fill="#3A3A42"/><rect x="46" y="12" width="34" height="44" rx="6" fill="#E5202E"/><rect x="92" y="8" width="34" height="48" rx="6" fill="#3A3A42"/><rect x="138" y="13" width="34" height="43" rx="6" fill="#3A3A42"/></svg></div>
+</div>
+</div>
+<div class="mr">
+<p class="lb">Estrategias del mes</p>
+<div class="st rise" style="--i:2">
+<div class="ic"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+<div class="st-b"><p class="st-p">Ticket promedio</p><p class="st-a">Sumar $10 por invitado.</p></div>
+<p class="st-o">≥ $205</p>
+</div>
+<div class="st rise" style="--i:3">
+<div class="ic"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+<div class="st-b"><p class="st-p">Extras</p><p class="st-a">Leche, shot, jarabe o adicional.</p></div>
+<p class="st-o">≥ 15%</p>
+</div>
+<div class="st rise" style="--i:4">
+<div class="ic"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+<div class="st-b"><p class="st-p">Producto foco</p><p class="st-a">Priorizar productos de mayor valor.</p></div>
+<p class="st-o">2 al día</p>
+</div>
+<div class="st rise" style="--i:5">
+<div class="ic"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 5-5"/></svg></div>
+<div class="st-b"><p class="st-p">Segundo punto</p><p class="st-a">Activar durante horas pico.</p></div>
+<p class="st-o">≥ 5 en fila</p>
+</div>
+</div>
+</div>
+<p class="foot-l"><span class="r">●</span> Enfoque: Extras y venta cruzada · seguimiento diario</p><p class="foot-r">04 / 06</p>
+
+</section>
+
+<section class="slide" id="noviembre" lang="es" data-transition="fade">
+<svg class="glow" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label="Fondo decorativo">
+<defs><radialGradient id="gs" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E5202E" stop-opacity=".16"/><stop offset="1" stop-color="#E5202E" stop-opacity="0"/></radialGradient></defs>
+<circle cx="1820" cy="60" r="560" fill="url(#gs)"/>
+</svg>
+<div class="nav"><p class="pl home"><a href="#inicio" data-go="inicio">← Global</a></p><p class="pl"><a href="#septiembre" data-go="septiembre">Septiembre</a></p><p class="pl"><a href="#octubre" data-go="octubre">Octubre</a></p><p class="pl on"><a href="#noviembre" data-go="noviembre">Noviembre</a></p><p class="pl"><a href="#diciembre" data-go="diciembre">Diciembre</a></p></div>
+<div class="mh">
+<p class="eb">03 · Merch + venta cruzada</p>
+<h2 class="h2m">Noviembre concentra la mayor oportunidad de venta</h2>
+</div>
+<div class="mg">
+<div class="ml">
+<div class="hero grad rise" style="--i:0">
+<div class="ring">
+<svg class="svgc spin" width="180" height="180" viewBox="0 0 180 180" aria-label="Noviembre aporta 26.8% de la meta del periodo">
+<circle cx="90" cy="90" r="74" fill="none" stroke="#0B0B0D" stroke-opacity=".3" stroke-width="16"/>
+<circle cx="90" cy="90" r="74" fill="none" stroke="#F3E9D7" stroke-width="16" stroke-linecap="round" stroke-dasharray="124.6 465.0" transform="rotate(-90 90 90)"/>
+</svg>
+<p class="ring-v">26.8%</p>
+<p class="ring-l">del periodo</p>
+</div>
+<div class="hr">
+<p class="lb">Meta de venta</p>
+<p class="hv">$2,500,000</p>
+<p class="hs">$83,333 por día · 30 días</p>
+<p class="hvar">+7.2% vs. octubre</p>
+</div>
+</div>
+<div class="k3 rise" style="--i:1">
+<div class="k3c"><p class="lb">Ticket</p><p class="k3v">$210</p><svg class="spark" width="180" height="56" viewBox="0 0 180 56" aria-label="Ticket promedio de septiembre a diciembre; este mes en rojo"><rect x="0" y="11" width="34" height="45" rx="6" fill="#3A3A42"/><rect x="46" y="9" width="34" height="47" rx="6" fill="#3A3A42"/><rect x="92" y="8" width="34" height="48" rx="6" fill="#E5202E"/><rect x="138" y="8" width="34" height="48" rx="6" fill="#3A3A42"/></svg></div>
+<div class="k3c"><p class="lb">Invitados / mes</p><p class="k3v">11,905</p><svg class="spark" width="180" height="56" viewBox="0 0 180 56" aria-label="Invitados por mes de septiembre a diciembre; este mes en rojo"><rect x="0" y="11" width="34" height="45" rx="6" fill="#3A3A42"/><rect x="46" y="10" width="34" height="46" rx="6" fill="#3A3A42"/><rect x="92" y="8" width="34" height="48" rx="6" fill="#E5202E"/><rect x="138" y="12" width="34" height="44" rx="6" fill="#3A3A42"/></svg></div>
+<div class="k3c"><p class="lb">Invitados / día</p><p class="k3v">397</p><svg class="spark" width="180" height="56" viewBox="0 0 180 56" aria-label="Invitados por día de septiembre a diciembre; este mes en rojo"><rect x="0" y="11" width="34" height="45" rx="6" fill="#3A3A42"/><rect x="46" y="12" width="34" height="44" rx="6" fill="#3A3A42"/><rect x="92" y="8" width="34" height="48" rx="6" fill="#E5202E"/><rect x="138" y="13" width="34" height="43" rx="6" fill="#3A3A42"/></svg></div>
+</div>
+</div>
+<div class="mr">
+<p class="lb">Estrategias del mes</p>
+<div class="st rise" style="--i:2">
+<div class="ic"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+<div class="st-b"><p class="st-p">Merch Halloween</p><p class="st-a">Ofrecimiento activo en caja.</p></div>
+<p class="st-o">≥ 90%</p>
+</div>
+<div class="st rise" style="--i:3">
+<div class="ic"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+<div class="st-b"><p class="st-p">Ticket promedio</p><p class="st-a">Mantener las palancas anteriores.</p></div>
+<p class="st-o">≥ $210</p>
+</div>
+<div class="st rise" style="--i:4">
+<div class="ic"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+<div class="st-b"><p class="st-p">Termos lentos</p><p class="st-a">Apoyar con bebida básica autorizada.</p></div>
+<p class="st-o">↑ 20%</p>
+</div>
+<div class="st rise" style="--i:5">
+<div class="ic"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 5-5"/></svg></div>
+<div class="st-b"><p class="st-p">Venta cruzada</p><p class="st-a">Cobrar la bebida por encima de su costo real.</p></div>
+<p class="st-o">100%</p>
+</div>
+</div>
+</div>
+<p class="foot-l"><span class="r">●</span> Enfoque: Merch + venta cruzada · seguimiento diario</p><p class="foot-r">05 / 06</p>
+
+</section>
+
+<section class="slide" id="diciembre" lang="es" data-transition="fade">
+<svg class="glow" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label="Fondo decorativo">
+<defs><radialGradient id="gs" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E5202E" stop-opacity=".16"/><stop offset="1" stop-color="#E5202E" stop-opacity="0"/></radialGradient></defs>
+<circle cx="1820" cy="60" r="560" fill="url(#gs)"/>
+</svg>
+<div class="nav"><p class="pl home"><a href="#inicio" data-go="inicio">← Global</a></p><p class="pl"><a href="#septiembre" data-go="septiembre">Septiembre</a></p><p class="pl"><a href="#octubre" data-go="octubre">Octubre</a></p><p class="pl"><a href="#noviembre" data-go="noviembre">Noviembre</a></p><p class="pl on"><a href="#diciembre" data-go="diciembre">Diciembre</a></p></div>
+<div class="mh">
+<p class="eb">04 · Control de costo</p>
+<h2 class="h2m">Diciembre debe proteger el costo sin perder venta</h2>
+</div>
+<div class="mg">
+<div class="ml">
+<div class="hero grad rise" style="--i:0">
+<div class="ring">
+<svg class="svgc spin" width="180" height="180" viewBox="0 0 180 180" aria-label="Diciembre aporta 24.8% de la meta del periodo">
+<circle cx="90" cy="90" r="74" fill="none" stroke="#0B0B0D" stroke-opacity=".3" stroke-width="16"/>
+<circle cx="90" cy="90" r="74" fill="none" stroke="#F3E9D7" stroke-width="16" stroke-linecap="round" stroke-dasharray="115.3 465.0" transform="rotate(-90 90 90)"/>
+</svg>
+<p class="ring-v">24.8%</p>
+<p class="ring-l">del periodo</p>
+</div>
+<div class="hr">
+<p class="lb">Meta de venta</p>
+<p class="hv">$2,307,695</p>
+<p class="hs">$74,442 por día · 31 días</p>
+<p class="hvar">−7.7% vs. noviembre</p>
+</div>
+</div>
+<div class="k3 rise" style="--i:1">
+<div class="k3c"><p class="lb">Ticket</p><p class="k3v">$210</p><svg class="spark" width="180" height="56" viewBox="0 0 180 56" aria-label="Ticket promedio de septiembre a diciembre; este mes en rojo"><rect x="0" y="11" width="34" height="45" rx="6" fill="#3A3A42"/><rect x="46" y="9" width="34" height="47" rx="6" fill="#3A3A42"/><rect x="92" y="8" width="34" height="48" rx="6" fill="#3A3A42"/><rect x="138" y="8" width="34" height="48" rx="6" fill="#E5202E"/></svg></div>
+<div class="k3c"><p class="lb">Invitados / mes</p><p class="k3v">10,990</p><svg class="spark" width="180" height="56" viewBox="0 0 180 56" aria-label="Invitados por mes de septiembre a diciembre; este mes en rojo"><rect x="0" y="11" width="34" height="45" rx="6" fill="#3A3A42"/><rect x="46" y="10" width="34" height="46" rx="6" fill="#3A3A42"/><rect x="92" y="8" width="34" height="48" rx="6" fill="#3A3A42"/><rect x="138" y="12" width="34" height="44" rx="6" fill="#E5202E"/></svg></div>
+<div class="k3c"><p class="lb">Invitados / día</p><p class="k3v">355</p><svg class="spark" width="180" height="56" viewBox="0 0 180 56" aria-label="Invitados por día de septiembre a diciembre; este mes en rojo"><rect x="0" y="11" width="34" height="45" rx="6" fill="#3A3A42"/><rect x="46" y="12" width="34" height="44" rx="6" fill="#3A3A42"/><rect x="92" y="8" width="34" height="48" rx="6" fill="#3A3A42"/><rect x="138" y="13" width="34" height="43" rx="6" fill="#E5202E"/></svg></div>
+</div>
+</div>
+<div class="mr">
+<p class="lb">Estrategias del mes</p>
+<div class="st rise" style="--i:2">
+<div class="ic"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+<div class="st-b"><p class="st-p">Ticket promedio</p><p class="st-a">Mantener las estrategias de mejor conversión.</p></div>
+<p class="st-o">≥ $210</p>
+</div>
+<div class="st rise" style="--i:3">
+<div class="ic"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+<div class="st-b"><p class="st-p">Costo de inventario</p><p class="st-a">Conteo de productos clave en apertura y cierre.</p></div>
+<p class="st-o">≤ 1%</p>
+</div>
+<div class="st rise" style="--i:4">
+<div class="ic"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+<div class="st-b"><p class="st-p">Merma</p><p class="st-a">Atacar las 3 causas principales vs. noviembre.</p></div>
+<p class="st-o">↓ 10%</p>
+</div>
+<div class="st rise" style="--i:5">
+<div class="ic"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 5-5"/></svg></div>
+<div class="st-b"><p class="st-p">Errores</p><p class="st-a">Registrar remakes y retroalimentar al equipo.</p></div>
+<p class="st-o">≤ 2 / 100</p>
+</div>
+</div>
+</div>
+<p class="foot-l"><span class="r">●</span> Enfoque: Control de costo · seguimiento diario</p><p class="foot-r">06 / 06</p>
+
+</section>
+
+</div>
+<div id="ui"><button id="prev" aria-label="Anterior">←</button><span id="cnt">1 / 6</span><button id="next" aria-label="Siguiente">→</button><button id="full">Pantalla completa</button></div>
+<script>
+(function(){
+ var order=["portada", "inicio", "septiembre", "octubre", "noviembre", "diciembre"], stage=document.getElementById('stage'), slides=[].slice.call(document.querySelectorAll('.slide')), cur=0;
+ function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+') translate(-50%,-50%)';stage.style.transformOrigin='0 0';stage.style.left='50%';stage.style.top='50%';stage.style.transform='translate(-50%,-50%) scale('+s+')';stage.style.transformOrigin='center center';}
+ function show(i){if(i<0||i>=slides.length)return;cur=i;slides.forEach(function(s,k){s.classList.toggle('active',k===i)});document.getElementById('cnt').textContent=(i+1)+' / '+slides.length;if(location.hash!=='#'+order[i])history.replaceState(null,'','#'+order[i]);}
+ function goId(id){var i=order.indexOf(id);if(i>=0)show(i);}
+ document.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(!a){var box=e.target.closest('.mbc,.pl,.ch,.btn');if(box)a=box.querySelector('[data-go]');}if(a){e.preventDefault();goId(a.getAttribute('data-go'));}});
+ document.addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' '].indexOf(e.key)>=0){e.preventDefault();show(cur+1)}else if(['ArrowLeft','PageUp'].indexOf(e.key)>=0){e.preventDefault();show(cur-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);else if(e.key==='f')fs();});
+ var tx=null;addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)show(cur+(d<0?1:-1));tx=null});
+ function fs(){var el=document.documentElement;if(!document.fullscreenElement){(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el)}else{document.exitFullscreen&&document.exitFullscreen()}}
+ document.getElementById('prev').onclick=function(){show(cur-1)};document.getElementById('next').onclick=function(){show(cur+1)};document.getElementById('full').onclick=fs;
+ addEventListener('resize',fit);addEventListener('hashchange',function(){goId(location.hash.slice(1))});
+ fit();var h=location.hash.slice(1);show(Math.max(0,order.indexOf(h)));
+})();
+</script>
+</body>
+</html>
